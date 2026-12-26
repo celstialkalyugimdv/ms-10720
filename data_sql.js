@@ -1,4 +1,4 @@
-// SQL Universe v7 — Deduplicated & Cross-Verified Course Module: Module 2: SQL Mastery (MySQL)
+// DATA ANALYTICS UNIVERSE v8 — Deduplicated & Cross-Verified Course Module: Module 2: SQL Mastery (MySQL)
 // Synthesized from 234 study screenshots (0 duplicates, Dual-Language + SVGs)
 window.CELESTIA_COURSES = window.CELESTIA_COURSES || {};
 window.CELESTIA_COURSES["sql"] = {

@@ -1,4 +1,4 @@
-// SQL Universe v7 — Deduplicated & Cross-Verified Course Module: Module 4: Python & Pandas EDA
+// DATA ANALYTICS UNIVERSE v8 — Deduplicated & Cross-Verified Course Module: Module 4: Python & Pandas EDA
 // Synthesized from 234 study screenshots (0 duplicates, Dual-Language + SVGs)
 window.CELESTIA_COURSES = window.CELESTIA_COURSES || {};
 window.CELESTIA_COURSES["python"] = {

@@ -1,4 +1,4 @@
-// SQL Universe v7 — Deduplicated & Cross-Verified Course Module: Module 7: Everyday Tech Fluency (Shortcuts, APIs & Internet)
+// DATA ANALYTICS UNIVERSE v8 — Deduplicated & Cross-Verified Course Module: Module 7: Everyday Tech Fluency (Shortcuts, APIs & Internet)
 // Synthesized from 234 study screenshots (0 duplicates, Dual-Language + SVGs)
 window.CELESTIA_COURSES = window.CELESTIA_COURSES || {};
 window.CELESTIA_COURSES["tech_basics"] = {
@@ -57,7 +57,7 @@ window.CELESTIA_COURSES["tech_basics"] = {
       "timeMins": 10,
       "hinglish": "API ko restaurant ke **Waiter** ki tarah samjho: Aap (App/Client) menu se order dete ho (`GET` = data lao, `POST` = naya save karo), Waiter (API) kitchen (Server) se JSON format mein plate laata hai! Jab kabhi screen par `404` (Not Found), `401` (Wrong API Key), `429` (Limit full), ya `500` (Server down) aaye — ab aapko turant samajh aa jayega ki dikkat kahan hai!",
       "english": "An API (Application Programming Interface) lets software systems exchange structured data (typically JSON) over HTTP using standard methods (GET, POST, PUT, DELETE), authentication (API Keys, OAuth 2.0, JWT), and status codes (200 OK, 400 Bad Request, 401/403 Auth, 404 Not Found, 429 Rate Limit, 500 Server Error). Webhooks push real-time notifications automatically when events happen.",
-      "indianCase": "Aapka SQL Universe app Kalyugi AI ko chalane ke liye Google Gemini API par `POST` request bhejta hai — aur status `200` aate hi reply screen par aa jata hai!",
+      "indianCase": "Aapka DATA ANALYTICS UNIVERSE app Kalyugi AI ko chalane ke liye Google Gemini API par `POST` request bhejta hai — aur status `200` aate hi reply screen par aa jata hai!",
       "syntax": "HTTP Request Anatomy:\nMethod: GET / POST  |  URL: https://api.site.com/v1/sales?city=Delhi\nHeaders: { \"Authorization\": \"Bearer YOUR_API_KEY\", \"Content-Type\": \"application/json\" }\nResponse (200 OK): { \"city\": \"Delhi\", \"revenue_inr\": 420000 }",
       "ioTable": [
         [

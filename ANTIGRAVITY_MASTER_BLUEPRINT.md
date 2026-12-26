@@ -1,8 +1,8 @@
-# SQL UNIVERSE — Antigravity Master Blueprint (v7)
+# DATA ANALYTICS UNIVERSE — Antigravity Master Blueprint (v8)
 
 ## Repository File Map
-- `index.html` — Single-shell Instagram OLED Dark PWA (`SQL UNIVERSE`) with 6 tabs: Feed, Sheets, Reels, Labs, Kalyugi (+ Live Data Analytics AI Agent), and Vault.
-- `manifest.json` & `sw.js` (`CACHE_NAME = 'sql-universe-v7'`) — Native Android/iOS/Desktop PWA install + offline caching of all 7 modular course files.
+- `index.html` — Single-shell Instagram OLED Dark PWA (`DATA ANALYTICS UNIVERSE`) with 6 tabs: Feed, Sheets, Reels, Labs, Kalyugi (+ Live Data Analytics AI Agent), and Vault (Role-Based Profiles + Interactive Guide & Roadmap).
+- `manifest.json` & `sw.js` (`CACHE_NAME = 'data-analytics-universe-v8'`) — Native Android/iOS/Desktop PWA install + offline caching of all 7 modular course files.
 - `icon-192.png`, `icon-512.png` — Custom OLED Black + Instagram-Cosmic Gradient Ring Morpankh emblem.
 - 7 Deduplicated, Cross-Verified Modular Course Data Files (synthesized from 234 study screenshots):
   1. `data_excel.js`
@@ -14,8 +14,8 @@
   7. `data_tech_basics.js`
 
 ## Strict Non-Negotiable Rules for Any Future Antigravity Edits
-1. **Stealth Login Screen:** NEVER display usernames, names, or default access keys/passwords on the login screen. Keep placeholders generic (`Enter User ID`, `Enter Password`).
-2. **Branding:** Always keep brand name as **SQL UNIVERSE** everywhere (HTML title, manifest, headers, exports).
+1. **Stealth Login Screen:** NEVER display usernames, names, or default access keys/passwords on the login screen. Keep placeholders generic (`Enter User ID`, `Enter Password`). Include opt-in **Remember me on this device** (never stores plaintext password; clears on Lock).
+2. **Branding:** Always keep brand name as **DATA ANALYTICS UNIVERSE** everywhere (HTML title, manifest, headers, exports).
 3. **Zero Lag (60fps):** Never merge `data_*.js` into `index.html`. Always keep course content modular and register any new files in `sw.js` + bump `CACHE_NAME`.
 4. **Core Features to Preserve:**
    - Instagram OLED Dark UI (`#000000` / `#121212`) + Spiral-Notebook Swipeable Carousels + Story Rings

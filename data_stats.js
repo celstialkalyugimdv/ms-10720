@@ -1,4 +1,4 @@
-// SQL Universe v7 — Deduplicated & Cross-Verified Course Module: Module 5: Statistics, Probability & Visualization Rules
+// DATA ANALYTICS UNIVERSE v8 — Deduplicated & Cross-Verified Course Module: Module 5: Statistics, Probability & Visualization Rules
 // Synthesized from 234 study screenshots (0 duplicates, Dual-Language + SVGs)
 window.CELESTIA_COURSES = window.CELESTIA_COURSES || {};
 window.CELESTIA_COURSES["stats"] = {

@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>SQL Universe — Data Analytics & AI Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DATA ANALYTICS UNIVERSE — Data, SQL &amp; AI Studio</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DA Universe">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{
@@ -32,7 +33,7 @@
 html,body{
   background:var(--bg);color:var(--txt);
   font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;
-  min-height:100vh;overflow-x:hidden;
+  min-height:100vh;min-height:100dvh;overflow-x:hidden;
 }
 #starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.7;}
 .ambient-glow{
@@ -44,28 +45,54 @@ html,body{
 .hidden{display:none!important;}
 .btn{
   border:none;border-radius:12px;padding:10px 15px;font-weight:700;font-size:13.5px;
-  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  transition:transform .15s ease, opacity .15s ease;color:#fff;
-  background:var(--cosmic-grad);
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  white-space:nowrap;flex-shrink:0;
+  transition:transform .16s cubic-bezier(.22,1,.36,1), opacity .15s ease, box-shadow .2s ease;color:#fff;
+  background:var(--cosmic-grad);touch-action:manipulation;
 }
-.btn:active{transform:scale(0.97);}
-.btn-ig{background:var(--ig-grad);}
+.btn:active{transform:scale(0.95);}
+.btn-ig{
+  background:linear-gradient(135deg,#f59e0b 0%,#ea580c 22%,#d62976 58%,#962fbf 85%,#4f5bd5 100%);
+  text-shadow:0 1px 2px rgba(0,0,0,0.42);
+  box-shadow:0 4px 16px rgba(214,41,118,0.28);
+}
 .btn-ghost{background:#18181b;border:1px solid var(--border);color:var(--txt);}
-.btn-gold{background:linear-gradient(135deg,#ca8a04,#ea580c);}
-.btn-rose{background:linear-gradient(135deg,#be123c,#9333ea);}
+.btn-gold{background:linear-gradient(135deg,#ca8a04,#ea580c);text-shadow:0 1px 2px rgba(0,0,0,0.35);}
+.btn-rose{background:linear-gradient(135deg,#be123c,#9333ea);text-shadow:0 1px 2px rgba(0,0,0,0.35);}
 .btn-sm{padding:6px 11px;font-size:12px;border-radius:10px;}
 .btn-xs{padding:4px 9px;font-size:11px;border-radius:8px;}
 .input{
   width:100%;padding:12px 14px;border-radius:12px;
   background:#09090b;border:1px solid #2e2e34;color:#fff;font-size:14.5px;outline:none;
+  transition:border-color .18s ease, box-shadow .18s ease;
 }
 .input:focus{border-color:#22d3ee;box-shadow:0 0 0 2px rgba(34,211,238,0.18);}
 .card{
+  --rx:0deg;--ry:0deg;--tz:0px;
   background:rgba(18,18,20,0.92);border:1px solid var(--border);border-radius:18px;
   padding:15px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  transition:transform .22s ease, border-color .22s ease;
+  contain:layout style;
+  transition:transform .26s cubic-bezier(.22,1,.36,1), border-color .22s ease, box-shadow .26s ease;
 }
-.motion-on .card:hover{transform:translateY(-2px);border-color:rgba(94,234,212,0.34);}
+.motion-on .card{
+  transform-style:preserve-3d;will-change:transform;
+}
+.motion-on .card.tilting{
+  transition:transform .06s linear, border-color .2s ease;
+  transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(var(--tz));
+  border-color:rgba(94,234,212,0.42);
+  box-shadow:0 14px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(45,212,191,0.16);
+}
+@media(hover:hover) and (pointer:fine){
+  .motion-on .card:not(.tilting):hover{
+    transform:perspective(900px) translateY(-2px) translateZ(0);
+    border-color:rgba(94,234,212,0.34);
+  }
+}
+body:not(.motion-on) .card,
+body:not(.motion-on) .ig-post{
+  transform:none!important;transition:border-color .2s ease!important;
+}
 .pill{
   display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;
   font-size:11px;font-weight:700;background:rgba(20,184,166,0.13);
@@ -80,7 +107,7 @@ html,body{
   position:relative;z-index:10;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
 }
 .login-box{
-  width:100%;max-width:400px;padding:28px 22px;border-radius:26px;
+  width:100%;max-width:410px;padding:28px 22px;border-radius:26px;
   background:rgba(12,12,15,0.94);border:1px solid #262626;
   box-shadow:0 24px 70px rgba(0,0,0,0.85);
 }
@@ -94,7 +121,7 @@ html,body{
   display:flex;align-items:center;justify-content:center;
 }
 .login-title{
-  text-align:center;font-size:24px;font-weight:900;letter-spacing:1.6px;
+  text-align:center;font-size:21px;font-weight:900;letter-spacing:1.3px;line-height:1.25;
   background:linear-gradient(90deg,#feda75,#fa7e1e,#d62976,#38bdf8,#5eead4);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
@@ -102,16 +129,29 @@ html,body{
 .field-lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.7px;color:#a1a1aa;margin:12px 0 6px;text-transform:uppercase;}
 .pwd-wrap{position:relative;}
 .pwd-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;padding:6px;}
+.remember-row{
+  display:flex;align-items:center;gap:9px;margin-top:13px;padding:9px 11px;border-radius:12px;
+  background:rgba(24,24,27,0.75);border:1px solid #27272a;cursor:pointer;user-select:none;
+  transition:border-color .18s ease, background .18s ease;
+}
+.remember-row:hover{border-color:rgba(45,212,191,0.4);}
+.remember-row input[type="checkbox"]{
+  width:18px;height:18px;accent-color:#14b8a6;cursor:pointer;flex-shrink:0;
+}
+.remember-row .rem-txt{display:flex;flex-direction:column;gap:1px;}
+.remember-row .rem-main{font-size:12.5px;font-weight:700;color:#e4e4e7;}
+.remember-row .rem-sub{font-size:10.5px;color:#a1a1aa;}
 .login-err{
   margin-top:12px;padding:10px 12px;border-radius:12px;font-size:12.5px;
   background:rgba(245,158,11,0.14);border:1px solid rgba(251,191,36,0.42);color:#fde68a;
 }
 
 /* ============ INSTAGRAM OLED SHELL ============ */
-#appShell{position:relative;z-index:10;padding-bottom:84px;}
+#appShell{position:relative;z-index:10;padding-bottom:calc(88px + env(safe-area-inset-bottom, 0px));}
 .topbar{
-  position:sticky;top:0;z-index:40;padding:10px 14px 8px;
-  background:rgba(0,0,0,0.92);backdrop-filter:blur(16px);
+  position:sticky;top:0;z-index:40;
+  padding:calc(10px + env(safe-area-inset-top, 0px)) 14px 8px;
+  background:rgba(0,0,0,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border-bottom:1px solid var(--border);
 }
 .topbar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
@@ -120,24 +160,33 @@ html,body{
   background:linear-gradient(90deg,#fff,#67e8f9,#f9a8d4);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
-.top-strip{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none;}
+.top-strip{
+  display:flex;align-items:center;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+}
 .top-strip::-webkit-scrollbar{display:none;}
+.top-strip .pill,.top-strip .btn{white-space:nowrap;flex-shrink:0;}
 .main-wrap{max-width:780px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:14px;}
+@keyframes tabSlideIn{0%{opacity:0;transform:translate3d(0,12px,0);}100%{opacity:1;transform:translate3d(0,0,0);}}
+.tab-view-enter{animation:tabSlideIn .28s cubic-bezier(.22,1,.36,1) both;}
 
 /* INSTAGRAM STORY RINGS */
 .stories-bar{
   display:flex;gap:12px;overflow-x:auto;padding:6px 2px 4px;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
 }
 .stories-bar::-webkit-scrollbar{display:none;}
 .story-item{
   display:flex;flex-direction:column;align-items:center;gap:5px;min-width:66px;cursor:pointer;background:none;border:none;color:var(--txt);
+  touch-action:manipulation;transition:transform .16s cubic-bezier(.22,1,.36,1);
 }
+.story-item:active{transform:scale(0.92);}
 .story-ring{
   width:58px;height:58px;border-radius:50%;padding:2.5px;
   background:var(--ig-grad);display:flex;align-items:center;justify-content:center;
-  transition:transform .16s;
+  transition:transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease;
 }
-.story-item.active .story-ring{transform:scale(1.06);box-shadow:0 0 18px rgba(214,41,118,0.5);}
+.story-item.active .story-ring{transform:scale(1.06);box-shadow:0 0 18px rgba(214,41,118,0.52);}
 .story-ring-in{
   width:100%;height:100%;border-radius:50%;background:#09090b;border:2px solid #000;
   display:flex;align-items:center;justify-content:center;font-size:23px;
@@ -146,26 +195,50 @@ html,body{
 
 /* INSTAGRAM POST + SPIRAL NOTEBOOK CAROUSEL */
 .ig-post{
+  --rx:0deg;--ry:0deg;--tz:0px;
+  position:relative;
   background:#0a0a0c;border:1px solid var(--border);border-radius:18px;overflow:hidden;
+  contain:layout style;
+  transition:transform .26s cubic-bezier(.22,1,.36,1), border-color .22s ease, box-shadow .26s ease;
+}
+.motion-on .ig-post{transform-style:preserve-3d;will-change:transform;}
+.motion-on .ig-post.tilting{
+  transition:transform .06s linear, border-color .2s ease;
+  transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(var(--tz));
+  border-color:rgba(94,234,212,0.38);
+  box-shadow:0 16px 36px rgba(0,0,0,0.55);
 }
 .ig-post-head{
   display:flex;align-items:center;justify-content:space-between;padding:11px 14px;
   border-bottom:1px solid #1e1e22;
 }
-.ig-post-user{display:flex;align-items:center;gap:9px;}
+.ig-post-user{display:flex;align-items:center;gap:9px;min-width:0;}
 .ig-mini-av{
-  width:34px;height:34px;border-radius:50%;padding:2px;background:var(--ig-grad);
+  width:34px;height:34px;flex-shrink:0;border-radius:50%;padding:2px;background:var(--ig-grad);
   display:flex;align-items:center;justify-content:center;
 }
 .ig-mini-av span{
   width:100%;height:100%;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center;font-size:15px;
 }
+.carousel-wrap{position:relative;}
 .carousel-track{
   display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-behavior:smooth;
 }
 .carousel-track::-webkit-scrollbar{display:none;}
+@keyframes heartPop{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(0.35);}
+  22%{opacity:1;transform:translate(-50%,-50%) scale(1.18);}
+  45%{opacity:1;transform:translate(-50%,-50%) scale(0.95);}
+  100%{opacity:0;transform:translate(-50%,-62%) scale(1.32);}
+}
+.heart-burst{
+  position:absolute;left:50%;top:50%;font-size:74px;pointer-events:none;z-index:8;
+  filter:drop-shadow(0 8px 22px rgba(244,63,94,0.65));
+  animation:heartPop .72s cubic-bezier(.22,1,.36,1) forwards;
+}
 .nb-slide{
-  min-width:100%;scroll-snap-align:start;padding:14px 14px 16px 26px;position:relative;
+  min-width:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:14px 14px 16px 26px;position:relative;
   background:var(--paper);color:var(--paper-ink);min-height:270px;
   background-image:radial-gradient(#d6d3cd 1px, transparent 1px);
   background-size:18px 18px;
@@ -200,24 +273,29 @@ html,body{
 .ig-act-left{display:flex;gap:14px;align-items:center;}
 .ig-icon-btn{
   background:none;border:none;color:#e4e4e7;font-size:19px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+  transition:transform .14s cubic-bezier(.22,1,.36,1);touch-action:manipulation;
 }
+.ig-icon-btn:active{transform:scale(0.86);}
 .ig-icon-btn span{font-size:11.5px;font-weight:700;}
 .ig-dots{display:flex;gap:5px;justify-content:center;padding:7px 0 2px;background:#0a0a0c;}
-.ig-dot{width:6px;height:6px;border-radius:50%;background:#3f3f46;}
-.ig-dot.on{background:#38bdf8;width:16px;border-radius:999px;}
+.ig-dot{width:6px;height:6px;border-radius:50%;background:#3f3f46;transition:all .22s cubic-bezier(.22,1,.36,1);}
+.ig-dot.on{background:#38bdf8;width:18px;border-radius:999px;}
 
 /* BOTTOM NAV (INSTAGRAM STYLE) */
 .bottom-nav{
   position:fixed;bottom:0;left:0;right:0;z-index:45;
-  background:rgba(0,0,0,0.96);backdrop-filter:blur(18px);
+  background:rgba(0,0,0,0.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   border-top:1px solid var(--border);
-  display:grid;grid-template-columns:repeat(6,1fr);padding:6px 4px 10px;
+  display:grid;grid-template-columns:repeat(6,1fr);
+  padding:6px 4px calc(10px + env(safe-area-inset-bottom, 0px));
 }
 .nav-btn{
   background:none;border:none;color:#71717a;display:flex;flex-direction:column;align-items:center;gap:3px;
   font-size:10px;font-weight:700;padding:5px 2px;border-radius:10px;cursor:pointer;
+  touch-action:manipulation;transition:color .16s ease, transform .14s ease;
 }
-.nav-btn .ico{font-size:19px;line-height:1;}
+.nav-btn:active{transform:scale(0.9);}
+.nav-btn .ico{font-size:19px;line-height:1;transition:transform .2s cubic-bezier(.22,1,.36,1);}
 .nav-btn.active{color:#ffffff;}
 .nav-btn.active .ico{transform:scale(1.12);filter:drop-shadow(0 0 8px rgba(56,189,248,0.6));}
 
@@ -227,27 +305,30 @@ html,body{
   background:#050814;color:#67e8f9;border:1px solid #2e2e38;
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;
 }
-.tbl-wrap{overflow-x:auto;margin-top:8px;}
+.tbl-wrap{overflow-x:auto;margin-top:8px;-webkit-overflow-scrolling:touch;}
 table{width:100%;border-collapse:collapse;font-size:12px;}
 th,td{padding:6px 8px;border:1px solid #27272a;text-align:left;}
 th{background:#18181b;color:#5eead4;}
 .nb-slide table th{background:#e2e8f0;color:#0f172a;border-color:#cbd5e1;}
 .nb-slide table td{background:#fff;color:#0f172a;border-color:#cbd5e1;}
-.chip-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+.chip-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
 .chip-row::-webkit-scrollbar{display:none;}
 .chip{
   white-space:nowrap;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;
   background:#18181b;border:1px solid #2e2e36;color:#d4d4d8;cursor:pointer;
+  transition:transform .14s ease, background .16s ease, border-color .16s ease;touch-action:manipulation;
 }
+.chip:active{transform:scale(0.95);}
 .chip.on{background:rgba(20,184,166,0.18);border-color:#2dd4bf;color:#5eead4;}
 
 /* CHAT & AGENT TRACE */
 .chat-box{
   height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;
   padding:11px;border-radius:14px;background:#050508;border:1px solid var(--border);
+  -webkit-overflow-scrolling:touch;
 }
 .msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;}
-.msg.user{align-self:flex-end;background:var(--ig-grad);color:#fff;border-bottom-right-radius:4px;}
+.msg.user{align-self:flex-end;background:var(--ig-grad);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,0.35);border-bottom-right-radius:4px;}
 .msg.ai{align-self:flex-start;background:#18181b;border:1px solid #2e2e36;color:#f4f4f5;border-bottom-left-radius:4px;}
 .agent-step{
   padding:11px 13px;border-radius:14px;background:#0d111d;border:1px solid rgba(56,189,248,0.28);margin-top:9px;
@@ -263,52 +344,59 @@ th{background:#18181b;color:#5eead4;}
 .reel-bar.now{background:var(--ig-grad);}
 
 /* EXCEL SIM GRID */
-.xl-grid{display:grid;grid-template-columns:32px repeat(5,1fr);gap:2px;margin-top:8px;}
+.xl-grid{display:grid;grid-template-columns:32px repeat(5,1fr);gap:2px;margin-top:8px;overflow-x:auto;}
 .xl-hdr{background:#1e293b;color:#94a3b8;font-size:11px;font-weight:700;text-align:center;padding:5px 2px;border-radius:4px;}
 .xl-cell{
-  width:100%;padding:6px 5px;background:#09090b;border:1px solid #27272a;color:#f4f4f5;
-  font-size:12px;font-family:monospace;border-radius:4px;outline:none;
+  width:100%;min-width:0;padding:6px 4px;background:#09090b;border:1px solid #27272a;color:#f4f4f5;
+  font-size:11.5px;font-family:monospace;border-radius:4px;outline:none;
 }
 .xl-cell:focus{border-color:#22d3ee;background:#0f172a;}
 
-/* OVER-THE-CARD SVG CRITTERS (z-index 65, never blocks scrolling) */
-#critterStage{position:fixed;inset:0;pointer-events:none;z-index:65;overflow:hidden;}
+/* OVER-THE-CARD EDGE-HUGGING SVG CRITTERS (GPU translate3d, never blocks scrolling/buttons) */
+#critterStage{position:fixed;inset:0;pointer-events:none;z-index:44;overflow:hidden;}
 .critter{
-  position:fixed;pointer-events:auto;cursor:pointer;user-select:none;
-  display:flex;flex-direction:column;align-items:center;
-  filter:drop-shadow(0 6px 14px rgba(34,211,238,0.45));
+  position:fixed;left:0;top:0;pointer-events:auto;cursor:pointer;user-select:none;
+  display:flex;flex-direction:column;align-items:center;will-change:transform;
+  touch-action:manipulation;
+  filter:drop-shadow(0 4px 10px rgba(34,211,238,0.42));
 }
-.critter svg{animation:cHop 1.3s infinite ease-in-out;}
-.critter:active{transform:scale(1.22);}
+.critter .c-sprite{display:flex;align-items:center;justify-content:center;}
+.motion-on .critter svg{animation:cHop 1.35s infinite ease-in-out;}
+.critter.dir-left svg{transform-origin:center;}
+.critter:active{opacity:0.85;}
 .critter-lbl{
-  font-size:9px;font-weight:800;padding:1px 6px;border-radius:999px;
-  background:rgba(0,0,0,0.88);border:1px solid #2dd4bf;color:#5eead4;margin-top:-3px;
+  font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:999px;line-height:1.2;
+  background:rgba(0,0,0,0.9);border:1px solid #2dd4bf;color:#5eead4;margin-top:-4px;
 }
-@keyframes cHop{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-7px) rotate(4deg);}}
+@keyframes cHop{0%,100%{transform:translate3d(0,0,0) rotate(-3deg);}50%{transform:translate3d(0,-5px,0) rotate(3deg);}}
 
 /* FLOATING PRIVATE VAULT FAB */
 #vaultFab{
-  position:fixed;right:14px;bottom:76px;z-index:55;width:46px;height:46px;border-radius:50%;
+  position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom, 0px));z-index:55;width:44px;height:44px;border-radius:50%;
   border:1px solid rgba(251,113,133,0.55);
   background:radial-gradient(circle at 35% 30%,#fbcfe8,#be185d 60%,#4c0519);
-  box-shadow:0 8px 22px rgba(244,63,94,0.42);color:#fff;font-size:19px;cursor:pointer;
+  box-shadow:0 8px 22px rgba(244,63,94,0.42);color:#fff;font-size:18px;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
+  transition:transform .16s cubic-bezier(.22,1,.36,1);touch-action:manipulation;
 }
+#vaultFab:active{transform:scale(0.9);}
 
 /* MODALS & CINEMATIC OVERLAYS */
+@keyframes modalPop{0%{opacity:0;transform:translate3d(0,18px,0) scale(0.96);}100%{opacity:1;transform:translate3d(0,0,0) scale(1);}}
 .modal-backdrop{
-  position:fixed;inset:0;z-index:95;background:rgba(0,0,0,0.86);backdrop-filter:blur(10px);
+  position:fixed;inset:0;z-index:95;background:rgba(0,0,0,0.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   display:flex;align-items:center;justify-content:center;padding:14px;
 }
 .modal-card{
   width:100%;max-width:560px;max-height:88vh;overflow-y:auto;
   background:#111116;border:1px solid #2e2e38;border-radius:22px;padding:18px;
   box-shadow:0 24px 70px rgba(0,0,0,0.9);
+  animation:modalPop .24s cubic-bezier(.22,1,.36,1) both;
 }
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
 .close-x{
   width:32px;height:32px;border-radius:50%;border:1px solid #3f3f46;
-  background:#18181b;color:#fff;font-size:15px;cursor:pointer;
+  background:#18181b;color:#fff;font-size:15px;cursor:pointer;flex-shrink:0;
 }
 
 /* 4-7-8 CALM BREATHING */
@@ -320,14 +408,81 @@ th{background:#18181b;color:#5eead4;}
   font-weight:900;font-size:16px;color:#022c22;transition:transform 4s ease-in-out;
 }
 
-/* FLYING UFO CINEMATIC */
-@keyframes ufoFlyIn{0%{transform:translate(-160px,-90px) scale(0.5) rotate(-14deg);opacity:0;}100%{transform:translate(0,0) scale(1) rotate(0);opacity:1;}}
-@keyframes ufoHover{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
-@keyframes beamPulse{0%,100%{opacity:0.45;}50%{opacity:0.8;}}
-@keyframes waterWave{0%,100%{transform:rotate(-8deg);}50%{transform:rotate(10deg);}}
-.ufo-fly{animation:ufoFlyIn .9s cubic-bezier(.22,1,.36,1) forwards, ufoHover 2.4s .9s infinite ease-in-out;}
-.ufo-beam-tri{animation:beamPulse 1.8s infinite ease-in-out;}
-.alien-cup{transform-origin:center;animation:waterWave 1.6s infinite ease-in-out;}
+/* FLYING UFO CINEMATIC (FLY-IN -> BEAM DEPLOY -> SPARKLES -> FLY-OUT) */
+@keyframes ufoFlyIn{
+  0%{transform:translate3d(-180px,-95px,0) scale(0.42) rotate(-18deg);opacity:0;}
+  72%{transform:translate3d(10px,4px,0) scale(1.03) rotate(4deg);opacity:1;}
+  100%{transform:translate3d(0,0,0) scale(1) rotate(0deg);opacity:1;}
+}
+@keyframes ufoHover{0%,100%{transform:translate3d(0,0,0);}50%{transform:translate3d(0,-7px,0);}}
+@keyframes ufoExit{
+  0%{transform:translate3d(0,0,0) scale(1) rotate(0deg);opacity:1;}
+  28%{transform:translate3d(-12px,8px,0) scale(1.04) rotate(-6deg);opacity:1;}
+  100%{transform:translate3d(210px,-135px,0) scale(0.32) rotate(22deg);opacity:0;}
+}
+@keyframes ufoBeamDeploy{
+  0%{opacity:0;transform:scaleY(0.05) scaleX(0.4);}
+  100%{opacity:0.85;transform:scaleY(1) scaleX(1);}
+}
+@keyframes beamPulse{0%,100%{opacity:0.55;}50%{opacity:0.92;}}
+@keyframes ufoLightChase{0%,100%{opacity:0.35;}50%{opacity:1;}}
+@keyframes waterWave{0%,100%{transform:translate3d(-3px,0,0) rotate(-7deg);}50%{transform:translate3d(4px,-2px,0) rotate(8deg);}}
+@keyframes sparkleRise{
+  0%{opacity:0;transform:translate3d(0,10px,0) scale(0.5);}
+  30%{opacity:1;}
+  100%{opacity:0;transform:translate3d(0,-34px,0) scale(1.2);}
+}
+@keyframes alienCoupleRise{
+  0%{opacity:0;transform:translate3d(0,16px,0);}
+  100%{opacity:1;transform:translate3d(0,0,0);}
+}
+.ufo-scene .ufo-fly{
+  transform-origin:160px 58px;
+  animation:ufoFlyIn .85s cubic-bezier(.22,1,.36,1) forwards, ufoHover 2.4s .85s infinite ease-in-out;
+}
+.ufo-scene .ufo-beam-tri{
+  transform-origin:160px 72px;opacity:0;
+  animation:ufoBeamDeploy .5s .58s cubic-bezier(.22,1,.36,1) forwards, beamPulse 1.8s 1.1s infinite ease-in-out;
+}
+.ufo-scene .ufo-couple{
+  opacity:0;animation:alienCoupleRise .55s .72s cubic-bezier(.22,1,.36,1) forwards;
+}
+.ufo-scene .alien-cup{
+  transform-origin:159px 159px;animation:waterWave 1.6s 1.1s infinite ease-in-out;
+}
+.ufo-scene .ufo-lt{animation:ufoLightChase 1.2s infinite ease-in-out;}
+.ufo-scene .ufo-lt2{animation:ufoLightChase 1.2s .3s infinite ease-in-out;}
+.ufo-scene .ufo-lt3{animation:ufoLightChase 1.2s .6s infinite ease-in-out;}
+.ufo-scene .ufo-lt4{animation:ufoLightChase 1.2s .9s infinite ease-in-out;}
+.ufo-scene .water-sparkle{opacity:0;animation:sparkleRise 1.7s infinite ease-out;}
+.ufo-scene .ws2{animation-delay:.5s;}
+.ufo-scene .ws3{animation-delay:1.05s;}
+.ufo-scene.exiting .ufo-beam-tri{opacity:0!important;transform:scaleY(0.05);transition:all .22s ease;animation:none!important;}
+.ufo-scene.exiting .ufo-fly{animation:ufoExit .62s cubic-bezier(.55,.05,.68,.19) forwards!important;}
+.ufo-scene.exiting .ufo-couple{opacity:0;transform:translate3d(0,-22px,0) scale(0.8);transition:all .45s ease;animation:none!important;}
+.ufo-scene.exiting .water-sparkle{opacity:1;transform:translate3d(0,-42px,0) scale(1.4);transition:all .5s ease;}
+body:not(.motion-on) .ufo-scene .ufo-fly,
+body:not(.motion-on) .ufo-scene .ufo-beam-tri,
+body:not(.motion-on) .ufo-scene .ufo-couple{opacity:1!important;animation:none!important;transform:none!important;}
+
+/* GUIDE & ROADMAP IN VAULT */
+.guide-acc{
+  background:#141418;border:1px solid #27272a;border-radius:14px;padding:10px 12px;margin-top:8px;
+}
+.guide-acc summary{
+  cursor:pointer;font-weight:800;font-size:13.5px;color:#f4f4f5;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.guide-acc summary::-webkit-details-marker{display:none;}
+.guide-acc summary::after{content:'▾';color:#5eead4;font-size:14px;transition:transform .2s ease;}
+.guide-acc[open] summary::after{transform:rotate(180deg);}
+.guide-item{
+  padding:8px 10px;border-radius:10px;background:#0b0b0f;border:1px solid #22222a;margin-top:7px;font-size:12.5px;line-height:1.45;
+}
+.road-step{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:9px 11px;border-radius:12px;background:#0d111a;border:1px solid #263042;margin-top:7px;font-size:12.5px;
+}
 
 /* PIN PAD */
 .pin-dots{display:flex;justify-content:center;gap:12px;margin:14px 0;}
@@ -336,16 +491,20 @@ th{background:#18181b;color:#5eead4;}
 .pin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:236px;margin:0 auto;}
 .pin-key{
   padding:13px;border-radius:14px;font-size:18px;font-weight:800;color:#fff;
-  background:#18181b;border:1px solid rgba(251,113,133,0.32);cursor:pointer;
+  background:#18181b;border:1px solid rgba(251,113,133,0.32);cursor:pointer;touch-action:manipulation;
 }
 .toast{
-  position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:130;
+  position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:130;max-width:92vw;text-align:center;
   background:#18181b;border:1px solid #2dd4bf;color:#f0fdfa;
   padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:700;
   box-shadow:0 12px 30px rgba(0,0,0,0.8);
 }
 .grid-2{display:grid;grid-template-columns:1fr;gap:10px;}
 @media(min-width:620px){.grid-2{grid-template-columns:1fr 1fr;}}
+@media(prefers-reduced-motion:reduce){
+  .tab-view-enter,.modal-card,.critter svg,.ufo-scene .ufo-fly,.ufo-scene .ufo-beam-tri,.ufo-scene .water-sparkle{animation:none!important;}
+  .ufo-scene .ufo-beam-tri,.ufo-scene .ufo-couple{opacity:1!important;}
+}
 </style>
 </head>
 <body class="motion-on">
@@ -368,8 +527,8 @@ th{background:#18181b;color:#5eead4;}
         </svg>
       </div>
     </div>
-    <h1 class="login-title">SQL UNIVERSE</h1>
-    <p class="login-sub">Data Analytics, SQL &amp; AI Mastery Studio</p>
+    <h1 class="login-title">DATA ANALYTICS<br>UNIVERSE</h1>
+    <p class="login-sub">Zero-to-Job-Ready Data, SQL &amp; AI Mastery Studio</p>
     <div style="display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-bottom:10px;">
       <span class="pill">🛡️ AES-256 Encrypted</span>
       <span class="pill pill-ig">📲 Offline PWA</span>
@@ -387,10 +546,18 @@ th{background:#18181b;color:#5eead4;}
     <label class="field-lbl" for="loginRoom">Sync Passphrase</label>
     <input id="loginRoom" class="input" type="password" placeholder="Enter Sync Passphrase (optional)">
 
+    <label class="remember-row" for="rememberMeChk">
+      <input id="rememberMeChk" type="checkbox">
+      <span class="rem-txt">
+        <span class="rem-main">Remember me on this device</span>
+        <span class="rem-sub">Stay signed in until you tap 🔒 Lock</span>
+      </span>
+    </label>
+
     <div id="loginErr" class="login-err hidden"></div>
 
-    <button type="submit" id="unlockBtn" class="btn btn-ig" style="width:100%;margin-top:18px;padding:13px;font-size:15px;">
-      🔓 Sign In to SQL Universe
+    <button type="submit" id="unlockBtn" class="btn btn-ig" style="width:100%;margin-top:16px;padding:13px;font-size:14.5px;">
+      🔓 Sign In to DATA ANALYTICS UNIVERSE
     </button>
 
     <div style="text-align:center;margin-top:14px;">
@@ -403,21 +570,21 @@ th{background:#18181b;color:#5eead4;}
 
 <!-- ================= MAIN APP SHELL ================= -->
 <div id="appShell" class="hidden">
-  <header class="topbar">
+  <header class="topbar" id="appTopbar">
     <div class="topbar-row">
-      <div style="display:flex;align-items:center;gap:9px;">
-        <div id="topAvatar" style="width:34px;height:34px;border-radius:50%;background:var(--ig-grad);padding:2px;display:flex;align-items:center;justify-content:center;">
+      <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+        <div id="topAvatar" style="width:34px;height:34px;flex-shrink:0;border-radius:50%;background:var(--ig-grad);padding:2px;display:flex;align-items:center;justify-content:center;">
           <span id="topAvatarIn" style="width:100%;height:100%;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center;font-size:16px;">🦚</span>
         </div>
-        <div>
-          <div class="ig-wordmark">SQL UNIVERSE</div>
-          <div id="topProgressTxt" style="font-size:10.5px;color:var(--muted);">0/34 Mastered • 🔥 1 Streak • 💧 0</div>
+        <div style="min-width:0;">
+          <div class="ig-wordmark" style="font-size:12px;letter-spacing:.45px;line-height:1.15;white-space:nowrap;">DATA ANALYTICS UNIVERSE</div>
+          <div id="topProgressTxt" style="font-size:10px;color:var(--muted);white-space:nowrap;">0/34 Mastered • 🔥 1 Streak • 💧 0</div>
         </div>
       </div>
-      <div style="display:flex;gap:6px;align-items:center;">
-        <button type="button" id="calmResetBtn" class="btn btn-ghost btn-xs" title="4-7-8 Calm Reset">🌿 Calm</button>
-        <button type="button" id="syncNowBtn" class="btn btn-xs">🔄 Sync</button>
-        <button type="button" id="logoutBtn" class="btn btn-ghost btn-xs" title="Lock">🔒</button>
+      <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
+        <button type="button" id="calmResetBtn" class="btn btn-ghost btn-xs" title="4-7-8 Calm Reset" aria-label="4-7-8 Calm Reset">🌿</button>
+        <button type="button" id="syncNowBtn" class="btn btn-xs" title="Encrypted Sync" aria-label="Encrypted Sync">🔄</button>
+        <button type="button" id="logoutBtn" class="btn btn-ghost btn-xs" title="Lock & Sign Out" aria-label="Lock and Sign Out">🔒</button>
       </div>
     </div>
 
@@ -428,6 +595,7 @@ th{background:#18181b;color:#5eead4;}
       <button type="button" id="critterToggleBtn" class="btn btn-ghost btn-xs">🐧 Critters</button>
       <button type="button" id="testUfoBtn" class="btn btn-ghost btn-xs">🛸 UFO</button>
       <button type="button" id="winJarQuickBtn" class="btn btn-ghost btn-xs">🏆 Wins</button>
+      <button type="button" id="guideQuickBtn" class="btn btn-ghost btn-xs">❓ Guide</button>
       <button type="button" id="installPwaBtn" class="btn btn-gold btn-xs hidden">📲 Install</button>
     </div>
   </header>
@@ -466,9 +634,13 @@ th{background:#18181b;color:#5eead4;}
   'use strict';
 
   const STORE_KEY = 'sql_universe_v7_state';
+  const REMEMBER_KEY = 'dau_v8_remember';
   const API_KEY_STORE = 'celestia_gemini_api_key';
   const WORKING_MODEL_STORE = 'celestia_gemini_working_model';
   const MODULE_ORDER = ['sql','excel','powerbi','python','stats','ai','tech_basics'];
+  if (window.SQL_UNIVERSE_COURSES || window.CELESTIA_COURSES) {
+    window.DAU_COURSES = window.SQL_UNIVERSE_COURSES || window.CELESTIA_COURSES;
+  }
 
   function defaultState(){
     return {
@@ -486,7 +658,7 @@ th{background:#18181b;color:#5eead4;}
       motionOn: true,
       crittersOn: true,
       wins: [
-        { text:'Started SQL Universe — Data Analytics & AI Journey!', ts: new Date().toLocaleDateString('en-IN') }
+        { text:'Started DATA ANALYTICS UNIVERSE — Data, SQL & AI Journey!', ts: new Date().toLocaleDateString('en-IN') }
       ],
       mentorNotes: [
         { from:'Mentor', text:'Roz sirf 10 minute ka ek chhota micro-win kaafi hai. Zero pressure, steady progress!', ts:'Welcome' }
@@ -517,6 +689,20 @@ th{background:#18181b;color:#5eead4;}
   let state = loadState();
   function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
 
+  function saveRemember(roleKey, roomPass){
+    try{ localStorage.setItem(REMEMBER_KEY, JSON.stringify({ roleKey, roomPass: roomPass || 'Celestia@2026', savedAt: Date.now() })); }catch(e){}
+  }
+  function loadRemember(){
+    try{
+      const raw = localStorage.getItem(REMEMBER_KEY);
+      if(!raw) return null;
+      const obj = JSON.parse(raw);
+      if(obj && (obj.roleKey === 'student' || obj.roleKey === 'mentor')) return obj;
+      return null;
+    }catch(e){ return null; }
+  }
+  function clearRemember(){ try{ localStorage.removeItem(REMEMBER_KEY); }catch(e){} }
+
   let session = {
     loggedIn: false, roleKey: null, roomPass: 'Celestia@2026',
     activeTab: 'feed', studySeconds: 0, paused: false,
@@ -527,7 +713,7 @@ th{background:#18181b;color:#5eead4;}
   };
 
   function getModules(){
-    const src = window.SQL_UNIVERSE_COURSES || window.CELESTIA_COURSES || {};
+    const src = window.DAU_COURSES || window.SQL_UNIVERSE_COURSES || window.CELESTIA_COURSES || {};
     return MODULE_ORDER.map(id => src[id]).filter(Boolean);
   }
   function getAllTopics(){
@@ -553,7 +739,7 @@ th{background:#18181b;color:#5eead4;}
     el.textContent = msg;
     el.classList.remove('hidden');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.add('hidden'), 2700);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
   }
 
   function logWin(text){
@@ -579,10 +765,10 @@ th{background:#18181b;color:#5eead4;}
     const iv = crypto.getRandomValues(new Uint8Array(12));
     const key = await deriveAesKey(pass, salt);
     const cipher = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(obj)));
-    return 'SQLU1:' + toB64(salt) + '.' + toB64(iv) + '.' + toB64(cipher);
+    return 'DAU1:' + toB64(salt) + '.' + toB64(iv) + '.' + toB64(cipher);
   }
   async function decryptObj(token, pass){
-    if(!token || (!token.startsWith('SQLU1:') && !token.startsWith('CELESTIA1:'))) throw new Error('Invalid code');
+    if(!token || (!token.startsWith('DAU1:') && !token.startsWith('SQLU1:') && !token.startsWith('CELESTIA1:'))) throw new Error('Invalid code');
     const body = token.slice(token.indexOf(':') + 1);
     const parts = body.split('.');
     if(parts.length !== 3) throw new Error('Corrupt');
@@ -591,11 +777,12 @@ th{background:#18181b;color:#5eead4;}
     return JSON.parse(new TextDecoder().decode(plain));
   }
 
-  // ---------------- STEALTH LOGIN (NO CREDENTIALS SHOWN ON UI) ----------------
+  // ---------------- STEALTH LOGIN + REMEMBER ME (NO CREDENTIALS SHOWN ON UI) ----------------
   const loginForm = document.getElementById('loginForm');
   const loginUid = document.getElementById('loginUid');
   const loginPwd = document.getElementById('loginPwd');
   const loginRoom = document.getElementById('loginRoom');
+  const rememberMeChk = document.getElementById('rememberMeChk');
   const loginErr = document.getElementById('loginErr');
 
   document.getElementById('togglePwdBtn').addEventListener('click', () => {
@@ -606,9 +793,25 @@ th{background:#18181b;color:#5eead4;}
     const def = defaultState();
     state.profiles = def.profiles;
     saveState();
+    clearRemember();
+    if(rememberMeChk) rememberMeChk.checked = false;
     loginErr.classList.add('hidden');
     showToast('✅ Local session cache reset ho gaya. Ab sign in karein.');
   });
+
+  function enterApp(roleKey, roomPass, isAuto){
+    session.loggedIn = true;
+    session.roleKey = roleKey;
+    session.roomPass = roomPass || 'Celestia@2026';
+
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('appShell').classList.remove('hidden');
+    refreshHeader();
+    renderTab();
+    startCritterLoop();
+    const name = (state.profiles[roleKey] && state.profiles[roleKey].name) || 'Learner';
+    showToast(isAuto ? `✨ Welcome back to DATA ANALYTICS UNIVERSE, ${name}!` : `✨ Welcome to DATA ANALYTICS UNIVERSE, ${name}!`);
+  }
 
   loginForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -630,78 +833,153 @@ th{background:#18181b;color:#5eead4;}
     }
 
     loginErr.classList.add('hidden');
-    session.loggedIn = true;
-    session.roleKey = matched;
-    session.roomPass = room;
+    if(rememberMeChk && rememberMeChk.checked) saveRemember(matched, room);
+    else clearRemember();
 
-    document.getElementById('loginScreen').classList.add('hidden');
-    document.getElementById('appShell').classList.remove('hidden');
-    refreshHeader();
-    renderTab();
-    startCritterLoop();
-    showToast(`✨ Welcome to SQL Universe, ${state.profiles[matched].name}!`);
+    enterApp(matched, room, false);
   });
 
   document.getElementById('logoutBtn').addEventListener('click', () => {
     session.loggedIn = false;
+    session.roleKey = null;
+    clearRemember();
     document.getElementById('appShell').classList.add('hidden');
     document.getElementById('loginScreen').classList.remove('hidden');
+    clearInterval(critterRotTimer);
+    activeCritters = [];
     document.getElementById('critterStage').innerHTML = '';
     loginPwd.value = '';
-    showToast('🔒 SQL Universe locked.');
+    if(rememberMeChk) rememberMeChk.checked = false;
+    showToast('🔒 DATA ANALYTICS UNIVERSE locked.');
   });
 
-  // ---------------- 3D STARFIELD ----------------
-  (function initStars(){
+  // ---------------- 3D STARFIELD (BATTERY-SAFE, GPU-FRIENDLY) ----------------
+  let starRafId = null;
+  const starCtl = (function initStars(){
     const c = document.getElementById('starfield');
     const ctx = c.getContext('2d');
     let W=0, H=0;
-    const stars = Array.from({length:95}, () => ({ x:Math.random()*2000, y:Math.random()*2000, z:Math.random()*1.6+0.3, p:Math.random()*6 }));
-    function resize(){ W = c.width = window.innerWidth; H = c.height = window.innerHeight; }
-    resize(); window.addEventListener('resize', resize);
-    function tick(){
+    const stars = Array.from({length:85}, () => ({ x:Math.random()*2000, y:Math.random()*2000, z:Math.random()*1.5+0.3, p:Math.random()*6 }));
+    function resize(){ W = c.width = window.innerWidth; H = c.height = window.innerHeight; drawOnce(); }
+    function drawOnce(){
       ctx.clearRect(0,0,W,H);
+      const t = Date.now() * 0.001;
       for(const s of stars){
-        if(state.motionOn){ s.y -= 0.14 * s.z; if(s.y < 0){ s.y = H; s.x = Math.random()*W; } }
-        ctx.fillStyle = `rgba(186,230,253,${0.2 + 0.5*Math.abs(Math.sin(Date.now()*0.001 + s.p))})`;
-        ctx.beginPath(); ctx.arc(s.x % W, s.y % H, s.z*1.1, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = `rgba(186,230,253,${0.22 + 0.48*Math.abs(Math.sin(t + s.p))})`;
+        ctx.beginPath(); ctx.arc(s.x % Math.max(1,W), s.y % Math.max(1,H), s.z*1.1, 0, Math.PI*2); ctx.fill();
       }
-      requestAnimationFrame(tick);
     }
-    tick();
+    function tick(){
+      if(!state.motionOn || document.hidden){ starRafId = null; drawOnce(); return; }
+      for(const s of stars){
+        s.y -= 0.14 * s.z;
+        if(s.y < 0){ s.y = H; s.x = Math.random()*W; }
+      }
+      drawOnce();
+      starRafId = requestAnimationFrame(tick);
+    }
+    function sync(){
+      if(state.motionOn && !document.hidden){
+        if(!starRafId) starRafId = requestAnimationFrame(tick);
+      } else {
+        if(starRafId){ cancelAnimationFrame(starRafId); starRafId = null; }
+        drawOnce();
+      }
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive:true });
+    document.addEventListener('visibilitychange', sync);
+    sync();
+    return { sync };
   })();
 
-  // ---------------- OVER-THE-CARD CUSTOM SVG CRITTERS ----------------
+  // ---------------- SUBTLE GPU 3D TILT (FINE POINTER ONLY, ZERO TOUCH JANK) ----------------
+  (function initCardTilt(){
+    const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if(!canHover) return;
+    let activeEl = null, tiltRaf = null, lastEv = null;
+    function applyTilt(){
+      tiltRaf = null;
+      if(!activeEl || !lastEv || !state.motionOn) return;
+      const r = activeEl.getBoundingClientRect();
+      if(!r.width || !r.height) return;
+      const px = (lastEv.clientX - r.left) / r.width;
+      const py = (lastEv.clientY - r.top) / r.height;
+      const rx = ((0.5 - py) * 5.2).toFixed(2);
+      const ry = ((px - 0.5) * 5.2).toFixed(2);
+      activeEl.style.setProperty('--rx', rx + 'deg');
+      activeEl.style.setProperty('--ry', ry + 'deg');
+      activeEl.style.setProperty('--tz', '6px');
+      activeEl.classList.add('tilting');
+    }
+    document.addEventListener('pointermove', (ev) => {
+      if(ev.pointerType !== 'mouse' || !state.motionOn){ return; }
+      const target = ev.target && ev.target.closest ? ev.target.closest('.card, .ig-post') : null;
+      if(target !== activeEl){
+        if(activeEl){
+          activeEl.classList.remove('tilting');
+          activeEl.style.setProperty('--rx','0deg');
+          activeEl.style.setProperty('--ry','0deg');
+          activeEl.style.setProperty('--tz','0px');
+        }
+        activeEl = target;
+      }
+      if(!activeEl) return;
+      lastEv = ev;
+      if(!tiltRaf) tiltRaf = requestAnimationFrame(applyTilt);
+    }, { passive:true });
+    document.addEventListener('pointerleave', () => {
+      if(activeEl){
+        activeEl.classList.remove('tilting');
+        activeEl = null;
+      }
+    }, { passive:true });
+  })();
+
+  // ---------------- EDGE-HUGGING GPU SVG CRITTERS (ZERO SCROLL/BUTTON BLOCKING) ----------------
   const SVG_CRITTERS = [
     { name:'Pip', tip:'Excel Shortcut: Ctrl + Shift + L dabao — 1 second mein Table Filter lag aur hat jata hai!',
-      svg:'<svg width="42" height="42" viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="18" ry="22" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><ellipse cx="32" cy="40" rx="11" ry="15" fill="#f8fafc"/><circle cx="26" cy="24" r="3" fill="#fff"/><circle cx="38" cy="24" r="3" fill="#fff"/><circle cx="26" cy="24" r="1.5" fill="#000"/><circle cx="38" cy="24" r="1.5" fill="#000"/><polygon points="28,30 36,30 32,36" fill="#f59e0b"/></svg>' },
+      svg:'<svg width="30" height="30" viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="18" ry="22" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><ellipse cx="32" cy="40" rx="11" ry="15" fill="#f8fafc"/><circle cx="26" cy="24" r="3" fill="#fff"/><circle cx="38" cy="24" r="3" fill="#fff"/><circle cx="26" cy="24" r="1.5" fill="#000"/><circle cx="38" cy="24" r="1.5" fill="#000"/><polygon points="28,30 36,30 32,36" fill="#f59e0b"/></svg>' },
     { name:'Rexy', tip:'SQL Rule: WHERE raw rows filter karta hai, HAVING GROUP BY ke baad groups filter karta hai!',
-      svg:'<svg width="42" height="42" viewBox="0 0 64 64"><rect x="18" y="14" width="26" height="20" rx="8" fill="#10b981"/><rect x="14" y="30" width="22" height="22" rx="8" fill="#059669"/><circle cx="36" cy="22" r="2.8" fill="#fff"/><circle cx="36.5" cy="22" r="1.3" fill="#000"/><polygon points="16,18 11,22 16,26" fill="#fde047"/><polygon points="14,32 9,36 14,40" fill="#fde047"/></svg>' },
+      svg:'<svg width="30" height="30" viewBox="0 0 64 64"><rect x="18" y="14" width="26" height="20" rx="8" fill="#10b981"/><rect x="14" y="30" width="22" height="22" rx="8" fill="#059669"/><circle cx="36" cy="22" r="2.8" fill="#fff"/><circle cx="36.5" cy="22" r="1.3" fill="#000"/><polygon points="16,18 11,22 16,26" fill="#fde047"/><polygon points="14,32 9,36 14,40" fill="#fde047"/></svg>' },
     { name:'Ollie', tip:'Interview Gold: Har project ko STAR format (Situation, Task, Action, Result in ₹/%) mein bolo!',
-      svg:'<svg width="42" height="42" viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="19" ry="21" fill="#7c3aed" stroke="#c4b5fd" stroke-width="2"/><circle cx="24" cy="28" r="7" fill="#fef08a"/><circle cx="40" cy="28" r="7" fill="#fef08a"/><circle cx="24" cy="28" r="3" fill="#0f172a"/><circle cx="40" cy="28" r="3" fill="#0f172a"/><polygon points="29,34 35,34 32,40" fill="#f59e0b"/></svg>' },
+      svg:'<svg width="30" height="30" viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="19" ry="21" fill="#7c3aed" stroke="#c4b5fd" stroke-width="2.5"/><circle cx="24" cy="28" r="7" fill="#fef08a"/><circle cx="40" cy="28" r="7" fill="#fef08a"/><circle cx="24" cy="28" r="3" fill="#0f172a"/><circle cx="40" cy="28" r="3" fill="#0f172a"/><polygon points="29,34 35,34 32,40" fill="#f59e0b"/></svg>' },
     { name:'Milo', tip:'Python Tip: CSV load karte hi df.shape, df.info(), df.isna().sum() chalana best analyst habit hai!',
-      svg:'<svg width="42" height="42" viewBox="0 0 64 64"><polygon points="16,24 22,10 30,22" fill="#f472b6"/><polygon points="48,24 42,10 34,22" fill="#f472b6"/><circle cx="32" cy="36" r="18" fill="#1e293b" stroke="#f472b6" stroke-width="2"/><circle cx="25" cy="33" r="2.8" fill="#5eead4"/><circle cx="39" cy="33" r="2.8" fill="#5eead4"/><path d="M28 41 Q32 45 36 41" stroke="#fbcfe8" stroke-width="2" fill="none"/></svg>' },
+      svg:'<svg width="30" height="30" viewBox="0 0 64 64"><polygon points="16,24 22,10 30,22" fill="#f472b6"/><polygon points="48,24 42,10 34,22" fill="#f472b6"/><circle cx="32" cy="36" r="18" fill="#1e293b" stroke="#f472b6" stroke-width="2.5"/><circle cx="25" cy="33" r="2.8" fill="#5eead4"/><circle cx="39" cy="33" r="2.8" fill="#5eead4"/><path d="M28 41 Q32 45 36 41" stroke="#fbcfe8" stroke-width="2" fill="none"/></svg>' },
     { name:'Foxy', tip:'Power BI Rule: Calculated Column ki jagah DAX Measure banao — dashboard 5x fast chalta hai!',
-      svg:'<svg width="42" height="42" viewBox="0 0 64 64"><polygon points="14,24 20,8 30,22" fill="#ea580c"/><polygon points="50,24 44,8 34,22" fill="#ea580c"/><polygon points="14,24 50,24 32,52" fill="#f97316"/><polygon points="22,36 42,36 32,52" fill="#fff7ed"/><circle cx="25" cy="30" r="2.5" fill="#0f172a"/><circle cx="39" cy="30" r="2.5" fill="#0f172a"/><circle cx="32" cy="50" r="3" fill="#0f172a"/></svg>' },
+      svg:'<svg width="30" height="30" viewBox="0 0 64 64"><polygon points="14,24 20,8 30,22" fill="#ea580c"/><polygon points="50,24 44,8 34,22" fill="#ea580c"/><polygon points="14,24 50,24 32,52" fill="#f97316"/><polygon points="22,36 42,36 32,52" fill="#fff7ed"/><circle cx="25" cy="30" r="2.5" fill="#0f172a"/><circle cx="39" cy="30" r="2.5" fill="#0f172a"/><circle cx="32" cy="50" r="3" fill="#0f172a"/></svg>' },
     { name:'Poko', tip:'AI Agent Formula: LLM (Brain) + Tools (SQL/Python) + Memory + Feedback Loop = Real Agent!',
-      svg:'<svg width="42" height="42" viewBox="0 0 64 64"><circle cx="18" cy="20" r="7" fill="#9a3412"/><circle cx="46" cy="20" r="7" fill="#9a3412"/><circle cx="32" cy="35" r="19" fill="#ea580c"/><ellipse cx="32" cy="40" rx="11" ry="8" fill="#ffedd5"/><circle cx="25" cy="32" r="2.6" fill="#000"/><circle cx="39" cy="32" r="2.6" fill="#000"/><circle cx="32" cy="38" r="2.5" fill="#000"/></svg>' }
+      svg:'<svg width="30" height="30" viewBox="0 0 64 64"><circle cx="18" cy="20" r="7" fill="#9a3412"/><circle cx="46" cy="20" r="7" fill="#9a3412"/><circle cx="32" cy="35" r="19" fill="#ea580c"/><ellipse cx="32" cy="40" rx="11" ry="8" fill="#ffedd5"/><circle cx="25" cy="32" r="2.6" fill="#000"/><circle cx="39" cy="32" r="2.6" fill="#000"/><circle cx="32" cy="38" r="2.5" fill="#000"/></svg>' }
   ];
 
-  let critterRot = 0, critterRotTimer = null;
+  let critterRot = 0, critterRotTimer = null, activeCritters = [], critterRafId = null;
+  function getCritterLaneY(idx){
+    const tb = document.getElementById('appTopbar');
+    const bn = document.querySelector('.bottom-nav');
+    if(idx === 0){
+      const topBottom = tb ? tb.getBoundingClientRect().bottom : 96;
+      return Math.max(4, Math.round(topBottom - 6));
+    }
+    const navTop = bn ? bn.getBoundingClientRect().top : (window.innerHeight - 62);
+    return Math.max(60, Math.round(navTop - 26));
+  }
   function spawnCritters(){
     const st = document.getElementById('critterStage');
     st.innerHTML = '';
-    if(!state.crittersOn || !session.loggedIn) return;
+    activeCritters = [];
+    if(!state.crittersOn || !session.loggedIn){
+      if(critterRafId){ cancelAnimationFrame(critterRafId); critterRafId = null; }
+      return;
+    }
     for(let i=0;i<2;i++){
       const c = SVG_CRITTERS[(critterRot + i) % SVG_CRITTERS.length];
       const el = document.createElement('div');
-      el.className = 'critter';
-      el.innerHTML = `${c.svg}<div class="critter-lbl">${c.name}</div>`;
       const fromLeft = i % 2 === 0;
-      el.style.top = (22 + i * 44) + 'vh';
-      el.dataset.dir = fromLeft ? '1' : '-1';
-      el.dataset.x = String(fromLeft ? -45 : window.innerWidth + 10);
-      el.dataset.spd = (0.85 + Math.random()*0.45).toFixed(2);
+      el.className = 'critter';
+      el.innerHTML = `<div class="c-sprite" style="transform:scaleX(${fromLeft ? 1 : -1});">${c.svg}</div><div class="critter-lbl">${c.name}</div>`;
+      const startX = fromLeft ? -40 : window.innerWidth + 10;
+      const y = getCritterLaneY(i);
+      el.style.transform = `translate3d(${startX}px, ${y}px, 0)`;
       el.addEventListener('click', (ev) => {
         ev.stopPropagation();
         openModal(`
@@ -712,28 +990,37 @@ th{background:#18181b;color:#5eead4;}
         `);
       });
       st.appendChild(el);
+      activeCritters.push({ el, idx:i, x:startX, y, dir: fromLeft ? 1 : -1, spd: 0.72 + Math.random()*0.35 });
     }
+    if(!critterRafId) critterRafId = requestAnimationFrame(moveCritters);
   }
   function startCritterLoop(){
     clearInterval(critterRotTimer);
     spawnCritters();
     critterRotTimer = setInterval(() => { critterRot = (critterRot + 2) % SVG_CRITTERS.length; spawnCritters(); }, 45000);
   }
-  (function moveCritters(){
-    if(state.crittersOn && session.loggedIn){
-      document.querySelectorAll('#critterStage .critter').forEach(el => {
-        let x = parseFloat(el.dataset.x || '0');
-        const d = parseFloat(el.dataset.dir || '1');
-        const s = parseFloat(el.dataset.spd || '1');
-        x += d * s;
-        if(d > 0 && x > window.innerWidth + 36) x = -48;
-        if(d < 0 && x < -55) x = window.innerWidth + 24;
-        el.dataset.x = String(x);
-        el.style.left = x + 'px';
-      });
+  function moveCritters(){
+    if(!state.crittersOn || !session.loggedIn || !activeCritters.length){
+      critterRafId = null;
+      return;
     }
-    requestAnimationFrame(moveCritters);
-  })();
+    if(state.motionOn && !document.hidden){
+      const maxW = window.innerWidth;
+      for(const c of activeCritters){
+        c.x += c.dir * c.spd;
+        if(c.dir > 0 && c.x > maxW + 36) c.x = -44;
+        if(c.dir < 0 && c.x < -52) c.x = maxW + 24;
+        c.el.style.transform = `translate3d(${c.x.toFixed(1)}px, ${c.y}px, 0)`;
+      }
+    }
+    critterRafId = requestAnimationFrame(moveCritters);
+  }
+  window.addEventListener('resize', () => {
+    activeCritters.forEach(c => {
+      c.y = getCritterLaneY(c.idx);
+      c.el.style.transform = `translate3d(${c.x.toFixed(1)}px, ${c.y}px, 0)`;
+    });
+  }, { passive:true });
 
   // ---------------- HEADER & CONTROLS ----------------
   function refreshHeader(){
@@ -746,17 +1033,26 @@ th{background:#18181b;color:#5eead4;}
     document.getElementById('motionToggleBtn').textContent = state.motionOn ? '✨ 3D On' : '🧊 Still';
     document.getElementById('critterToggleBtn').textContent = state.crittersOn ? '🐧 Critters' : '🐧 Off';
     document.body.classList.toggle('motion-on', !!state.motionOn);
+    starCtl.sync();
   }
 
   document.getElementById('motionToggleBtn').addEventListener('click', () => { state.motionOn = !state.motionOn; saveState(); refreshHeader(); });
   document.getElementById('critterToggleBtn').addEventListener('click', () => {
     state.crittersOn = !state.crittersOn; saveState(); refreshHeader();
-    if(state.crittersOn) startCritterLoop(); else document.getElementById('critterStage').innerHTML = '';
+    if(state.crittersOn) startCritterLoop();
+    else { clearInterval(critterRotTimer); activeCritters = []; document.getElementById('critterStage').innerHTML = ''; }
   });
   document.getElementById('testUfoBtn').addEventListener('click', openUfoCinematic);
   document.getElementById('calmResetBtn').addEventListener('click', openCalmResetModal);
   document.getElementById('syncNowBtn').addEventListener('click', openSyncModal);
   document.getElementById('winJarQuickBtn').addEventListener('click', openWinJarModal);
+  document.getElementById('guideQuickBtn').addEventListener('click', () => {
+    switchTab('vault');
+    setTimeout(() => {
+      const g = document.getElementById('appGuideSection');
+      if(g){ g.scrollIntoView({ behavior:'smooth', block:'start' }); }
+    }, 90);
+  });
 
   setInterval(() => {
     if(!session.loggedIn || session.paused) return;
@@ -768,24 +1064,33 @@ th{background:#18181b;color:#5eead4;}
   }, 1000);
 
   // ---------------- NAVIGATION ----------------
+  function switchTab(tab){
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    session.activeTab = tab;
+    renderTab();
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }
   document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      session.activeTab = btn.dataset.tab;
-      renderTab();
-      window.scrollTo({ top:0, behavior:'smooth' });
-    });
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
 
   function renderTab(){
     const main = document.getElementById('mainContent');
+    main.classList.remove('tab-view-enter');
     if(session.activeTab === 'feed') renderFeed(main);
     else if(session.activeTab === 'sheets') renderSheets(main);
     else if(session.activeTab === 'reels') renderReels(main);
     else if(session.activeTab === 'labs') renderLabs(main);
     else if(session.activeTab === 'kalyugi') renderKalyugi(main);
     else if(session.activeTab === 'vault') renderVault(main);
+    void main.offsetWidth;
+    if(state.motionOn) main.classList.add('tab-view-enter');
+    requestAnimationFrame(() => {
+      activeCritters.forEach(c => {
+        c.y = getCritterLaneY(c.idx);
+        c.el.style.transform = `translate3d(${c.x.toFixed(1)}px, ${c.y}px, 0)`;
+      });
+    });
   }
 
   // ---------------- SHARED STORY RINGS + IG CAROUSEL RENDERER ----------------
@@ -833,6 +1138,7 @@ th{background:#18181b;color:#5eead4;}
           <span class="pill ${practiced ? '' : 'pill-gold'}">${practiced ? '✓ Done' : '1/4'}</span>
         </div>
 
+        <div class="carousel-wrap">
         <div class="carousel-track">
           <!-- Slide 1: Concept -->
           <div class="nb-slide">
@@ -869,6 +1175,7 @@ th{background:#18181b;color:#5eead4;}
             ${note ? `<div class="nb-box case"><strong>📝 Your Note:</strong> ${esc(note)}</div>` : ''}
           </div>
         </div>
+        </div>
 
         <div class="ig-dots"><div class="ig-dot on"></div><div class="ig-dot"></div><div class="ig-dot"></div><div class="ig-dot"></div></div>
 
@@ -888,12 +1195,40 @@ th{background:#18181b;color:#5eead4;}
 
   function wireCarouselEvents(container){
     container.querySelectorAll('.carousel-track').forEach(track => {
-      const dots = track.parentElement.querySelectorAll('.ig-dot');
-      const badge = track.parentElement.querySelector('.ig-post-head .pill');
+      const post = track.closest('.ig-post');
+      const wrap = track.closest('.carousel-wrap') || post;
+      const dots = post.querySelectorAll('.ig-dot');
+      const badge = post.querySelector('.ig-post-head .pill');
       track.addEventListener('scroll', () => {
         const idx = Math.min(3, Math.round(track.scrollLeft / Math.max(1, track.clientWidth)));
         dots.forEach((d, i) => d.classList.toggle('on', i === idx));
         if(badge && !badge.textContent.includes('Done')) badge.textContent = `${idx+1}/4`;
+      }, { passive:true });
+
+      // Instagram-style double-tap to mark practiced ❤️
+      let lastTap = 0;
+      track.addEventListener('touchend', (ev) => {
+        if(ev.target.closest('details, summary, .svg-zoom-trigger, button')) return;
+        const now = Date.now();
+        if(now - lastTap < 280 && now - lastTap > 40){
+          const likeBtn = post.querySelector('.act-like');
+          const tid = post.dataset.tid;
+          const burst = document.createElement('div');
+          burst.className = 'heart-burst';
+          burst.textContent = '❤️';
+          wrap.appendChild(burst);
+          setTimeout(() => burst.remove(), 760);
+          if(tid && !state.practicedTopics[tid]){
+            state.practicedTopics[tid] = Date.now();
+            state.streak++;
+            logWin(`Mastered: ${likeBtn ? likeBtn.dataset.title : tid}`);
+            saveState(); refreshHeader();
+            if(likeBtn) likeBtn.innerHTML = '❤️ <span>Practiced</span>';
+            if(badge){ badge.className = 'pill'; badge.textContent = '✓ Done'; }
+            showToast('❤️ Marked Practiced & added to 🏆 Win Jar!');
+          }
+        }
+        lastTap = now;
       }, { passive:true });
     });
 
@@ -1067,7 +1402,7 @@ th{background:#18181b;color:#5eead4;}
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center;justify-content:space-between;">
           <div class="chip-row" style="padding:0;">
             <button type="button" class="chip ${session.sheetsView==='cards'?'on':''}" data-sv="cards">📚 Visual Carousels</button>
-            <button type="button" class="chip ${session.sheetsView==='situations'?'on':''}" data-sv="situations">🛠️ Any Situation → Fix (47)</button>
+            <button type="button" class="chip ${session.sheetsView==='situations'?'on':''}" data-sv="situations">🛠️ Any Situation → Fix (${getAllSituations().length})</button>
           </div>
           <div class="chip-row" style="padding:0;">
             <button type="button" class="chip ${state.langMode==='mix'?'on':''}" data-lm="mix">Mix</button>
@@ -1135,7 +1470,7 @@ th{background:#18181b;color:#5eead4;}
   // ==================== TAB 3: REELS INTERACTIVE ANIMATED EXPLAINERS ====================
   const REELS = [
     {
-      id:'sql_order', title:'SQL Execution Order (Live Flow)', tag:'🗄️ SQL',
+      id:'sql_order', title:'SQL Execution Order (Live Flow)', tag:'🗄️ SQL', chip:'🗄️ SQL Order',
       steps:[
         { cap:'1. FROM orders — Sabse pehle poori raw table memory mein load hoti hai (6 rows).', visual:'[Delhi: 24k] [Mumbai: 8.5k] [Delhi: 6.2k (Ret)] [Pune: 31k] [Mumbai: 14.5k] [Delhi: 11.8k]' },
         { cap:'2. WHERE status = "Completed" — Cancelled/Returned row bahar nikal gayi (5 rows bachi)!', visual:'✅ Delhi 24k | ✅ Mumbai 8.5k | ❌ Delhi 6.2k | ✅ Pune 31k | ✅ Mumbai 14.5k | ✅ Delhi 11.8k' },
@@ -1145,7 +1480,7 @@ th{background:#18181b;color:#5eead4;}
       ]
     },
     {
-      id:'sql_join', title:'SQL JOINs Live Visualizer', tag:'🗄️ SQL',
+      id:'sql_join', title:'SQL JOINs Live Visualizer', tag:'🗄️ SQL', chip:'🗄️ SQL JOINs',
       steps:[
         { cap:'Table A (Customers): Aarav (C1), Riya (C2), Kabir (C3)  |  Table B (Orders): C1 (₹1200), C3 (₹900).', visual:'A: [C1 Aarav] [C2 Riya] [C3 Kabir]   ⇄   B: [C1 ₹1200] [C3 ₹900]' },
         { cap:'INNER JOIN — Sirf jo DONO tables mein match hue (Riya drop ho gayi!).', visual:'✨ C1 Aarav → ₹1200  |  ✨ C3 Kabir → ₹900  (2 rows)' },
@@ -1154,7 +1489,7 @@ th{background:#18181b;color:#5eead4;}
       ]
     },
     {
-      id:'xl_lock', title:'Excel XLOOKUP & $ Locking', tag:'📊 Excel',
+      id:'xl_lock', title:'Excel XLOOKUP & $ Locking', tag:'📊 Excel', chip:'📊 Excel $ Lock',
       steps:[
         { cap:'Problem: 500 items par Cell E1 (18% GST) multiply karna hai.', visual:'B2 (1000) * E1 (18%)  |  B3 (500) * E2 (BLANK ❌!)' },
         { cap:'Fix: E1 par F4 dabakar $E$1 LOCK karo! Ab drag karne par E1 kabhi nahi hilega.', visual:'=B2*$E$1 → ₹180  |  =B3*$E$1 → ₹90  |  =B4*$E$1 → ₹216 🔒' },
@@ -1162,7 +1497,7 @@ th{background:#18181b;color:#5eead4;}
       ]
     },
     {
-      id:'pbi_filter', title:'Power BI Star Schema Filter Flow', tag:'📈 Power BI',
+      id:'pbi_filter', title:'Power BI Star Schema Filter Flow', tag:'📈 Power BI', chip:'📈 Star Schema',
       steps:[
         { cap:'Star Schema: Dim_City (1) ➔ (*) Fact_Sales. Arrow hamesha 1 se Many ki taraf chalta hai!', visual:'[Dim_City (1)] ──(1 → *)──▶ [⭐ Fact_Sales (*)]' },
         { cap:'User ne Slicer par "Delhi" click kiya — Filter arrow Fact_Sales par gaya!', visual:'Slicer: [Delhi ✅]  ➔  Fact_Sales filters to 420 Delhi rows!' },
@@ -1170,7 +1505,7 @@ th{background:#18181b;color:#5eead4;}
       ]
     },
     {
-      id:'ai_agent', title:'How a Data Analytics AI Agent Works', tag:'🤖 AI Agent',
+      id:'ai_agent', title:'How a Data Analytics AI Agent Works', tag:'🤖 AI Agent', chip:'🤖 AI Agent',
       steps:[
         { cap:'1. User Goal: "Is CSV ko clean karo, outliers pakdo aur top city chart banao."', visual:'🎯 Goal Received → LLM Planner activates!' },
         { cap:'2. LLM Planner breaks goal into 4 atomic tool calls + checks memory.', visual:'Plan: [Scan Schema] → [Clean ₹/,] → [Run Stats] → [Plot SVG]' },
@@ -1188,7 +1523,7 @@ th{background:#18181b;color:#5eead4;}
       <div class="card" style="padding:12px;">
         <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px;">🎬 REELS-STYLE INTERACTIVE EXPLAINERS (ZERO LAG)</div>
         <div class="chip-row">
-          ${REELS.map((x,i) => `<button type="button" class="chip ${i===activeReelIdx?'on':''}" data-ri="${i}">${x.tag} ${esc(x.title.split(' ')[0])}</button>`).join('')}
+          ${REELS.map((x,i) => `<button type="button" class="chip ${i===activeReelIdx?'on':''}" data-ri="${i}">${esc(x.chip || x.tag)}</button>`).join('')}
         </div>
       </div>
 
@@ -1368,7 +1703,7 @@ th{background:#18181b;color:#5eead4;}
     document.getElementById('runSqlBtn').addEventListener('click', () => { execSql(); logWin('Ran a live SQL query in Workbench!'); });
     document.getElementById('dlSqlCsv').addEventListener('click', () => {
       const csv = 'order_id,cust_id,city,category,amount,status\n' + LAB_SALES.map(r=>`${r.order_id},${r.cust_id},${r.city},${r.category},${r.amount},${r.status}`).join('\n');
-      downloadFile('sql_universe_sales.csv', csv, 'text/csv');
+      downloadFile('data_analytics_universe_sales.csv', csv, 'text/csv');
     });
     execSql();
   }
@@ -1409,8 +1744,11 @@ th{background:#18181b;color:#5eead4;}
       const totals = xlRows.slice(1).map(r => Number(r[4])||0);
       let out = '';
       if(f.includes('SUMIF')){
-        const s = xlRows.slice(1).filter(r => r[1].toLowerCase()==='delhi').reduce((a,r)=>a+(Number(r[4])||0),0);
-        out = 'Delhi Total = ₹ ' + s.toLocaleString('en-IN');
+        const m = f.match(/["']([^"']+)["']/);
+        const target = (m && m[1] ? m[1] : 'DELHI').trim().toLowerCase();
+        const label = target.charAt(0).toUpperCase() + target.slice(1);
+        const s = xlRows.slice(1).filter(r => String(r[1]||'').trim().toLowerCase() === target).reduce((a,r)=>a+(Number(r[4])||0),0);
+        out = `${label} Total = ₹ ` + s.toLocaleString('en-IN');
       } else if(f.includes('SUM')) out = '₹ ' + totals.reduce((a,b)=>a+b,0).toLocaleString('en-IN');
       else if(f.includes('AVERAGE') || f.includes('AVG')) out = '₹ ' + Math.round(totals.reduce((a,b)=>a+b,0)/totals.length).toLocaleString('en-IN');
       else if(f.includes('MAX')) out = '₹ ' + Math.max(...totals).toLocaleString('en-IN');
@@ -1551,7 +1889,7 @@ th{background:#18181b;color:#5eead4;}
 
   // ==================== TAB 5: KALYUGI AI + LIVE DATA ANALYTICS AI AGENT ====================
   let kalHistory = [
-    { role:'ai', text:'🦉 Namaste! Main Kalyugi hoon — SQL Universe ka Hinglish Data & AI Mentor.\nUpar "🤖 Live Data Agent" par tap karke koi bhi CSV upload karke automatic cleaning, stats & charts bhi chala sakte hain!' }
+    { role:'ai', text:'🦉 Namaste! Main Kalyugi hoon — DATA ANALYTICS UNIVERSE ka Hinglish Data & AI Mentor.\nUpar "🤖 Live Data Analytics Agent" par tap karke koi bhi CSV upload karke automatic cleaning, stats & charts bhi chala sakte hain!' }
   ];
   let kalApiTurns = [], discoveredModelsCache = null, vivaRound = 0;
 
@@ -1601,7 +1939,7 @@ th{background:#18181b;color:#5eead4;}
   }
 
   async function callGeminiLive(apiKey, prompt, isTest){
-    const sys = `You are Kalyugi, a warm Indian Hinglish Data Analytics, SQL & AI tutor inside SQL Universe helping ${state.profiles.student.name}. Be concise, clear, practical.`;
+    const sys = `You are Kalyugi, a warm Indian Hinglish Data Analytics, SQL & AI tutor inside DATA ANALYTICS UNIVERSE helping ${state.profiles.student.name}. Be concise, clear, practical.`;
     const disc = await discoverGeminiModels(apiKey, !!isTest);
     if(!disc.ok) return { ok:false, error:disc.error };
     const slice = isTest ? [] : kalApiTurns.slice(-6);
@@ -1835,7 +2173,7 @@ th{background:#18181b;color:#5eead4;}
       trace.innerHTML = `
         <div class="agent-step">
           <span class="pill">Step 1/4 • Schema &amp; Quality Scan</span>
-          <div style="font-size:12.5px;margin-top:6px;">Rows: <strong>${rawRows.length}</strong> | Columns: <strong>${headers.join(', ')}</strong><br>Found: ${missingCount} missing cells, ${dirtyCurrency} currency symbols (₹/,), ${messyCase} extra spaces.</div>
+          <div style="font-size:12.5px;margin-top:6px;">Rows: <strong>${rawRows.length}</strong> | Columns: <strong>${esc(headers.join(', '))}</strong><br>Found: ${missingCount} missing cells, ${dirtyCurrency} currency symbols (₹/,), ${messyCase} extra spaces.</div>
         </div>
         <div class="agent-step">
           <span class="pill pill-gold">Step 2/4 • Auto-Cleaning Tool Executed</span>
@@ -1869,28 +2207,99 @@ th{background:#18181b;color:#5eead4;}
     });
   }
 
-  // ==================== TAB 6: VAULT (DYNAMIC PROFILES + WIN JAR + ENCRYPTED SYNC) ====================
+  // ==================== TAB 6: VAULT (ROLE-BASED PROFILES + GUIDE & ROADMAP + WIN JAR + SYNC) ====================
   function renderVault(main){
     const s = state.profiles.student, m = state.profiles.mentor;
+    const isMentor = session.roleKey === 'mentor';
     const savedList = getAllTopics().filter(x => state.savedTopics[x.topic.id]);
+
+    const profileCardsHtml = isMentor ? `
+      <div class="grid-2" style="margin-top:10px;">
+        <div style="padding:12px;border-radius:14px;background:#18181b;border:1px solid #27272a;">
+          <div style="font-weight:800;color:#67e8f9;">🎓 Student Profile</div>
+          <label class="field-lbl">Display Name</label><input id="sName" class="input" value="${esc(s.name)}">
+          <label class="field-lbl">Avatar Emoji</label><input id="sAv" class="input" value="${esc(s.avatar)}">
+          <label class="field-lbl">Login Password</label><input id="sPass" class="input" type="password" value="${esc(s.pass)}">
+        </div>
+        <div style="padding:12px;border-radius:14px;background:#18181b;border:1px solid #27272a;">
+          <div style="font-weight:800;color:#fde047;">👑 Mentor Profile</div>
+          <label class="field-lbl">Display Name</label><input id="mName" class="input" value="${esc(m.name)}">
+          <label class="field-lbl">Avatar Emoji</label><input id="mAv" class="input" value="${esc(m.avatar)}">
+          <label class="field-lbl">Login Password</label><input id="mPass" class="input" type="password" value="${esc(m.pass)}">
+        </div>
+      </div>
+      <button type="button" id="saveProfBtn" class="btn btn-ig" style="width:100%;margin-top:12px;">💾 Save Both Profiles &amp; Passwords</button>
+    ` : `
+      <div style="margin-top:10px;padding:12px;border-radius:14px;background:#18181b;border:1px solid rgba(34,211,238,0.32);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <div style="font-weight:800;color:#67e8f9;">🎓 Your Profile (${esc(s.name)})</div>
+          <span class="pill">Only Your Details</span>
+        </div>
+        <label class="field-lbl">Display Name</label><input id="sName" class="input" value="${esc(s.name)}">
+        <label class="field-lbl">Avatar Emoji</label><input id="sAv" class="input" value="${esc(s.avatar)}">
+        <label class="field-lbl">Your Login Password</label><input id="sPass" class="input" type="password" value="${esc(s.pass)}">
+        <button type="button" id="saveProfBtn" class="btn btn-ig" style="width:100%;margin-top:12px;">💾 Save My Profile</button>
+      </div>
+    `;
+
     main.innerHTML = `
       <div class="card">
-        <h2 style="font-size:17px;">👤 Dynamic Profiles (Update Once → Updates Everywhere)</h2>
-        <div class="grid-2" style="margin-top:10px;">
-          <div style="padding:12px;border-radius:14px;background:#18181b;border:1px solid #27272a;">
-            <div style="font-weight:800;color:#67e8f9;">🎓 Student Profile</div>
-            <label class="field-lbl">Display Name</label><input id="sName" class="input" value="${esc(s.name)}">
-            <label class="field-lbl">Avatar Emoji</label><input id="sAv" class="input" value="${esc(s.avatar)}">
-            <label class="field-lbl">Login Password</label><input id="sPass" class="input" type="password" value="${esc(s.pass)}">
-          </div>
-          <div style="padding:12px;border-radius:14px;background:#18181b;border:1px solid #27272a;">
-            <div style="font-weight:800;color:#fde047;">👑 Mentor Profile</div>
-            <label class="field-lbl">Display Name</label><input id="mName" class="input" value="${esc(m.name)}">
-            <label class="field-lbl">Avatar Emoji</label><input id="mAv" class="input" value="${esc(m.avatar)}">
-            <label class="field-lbl">Login Password</label><input id="mPass" class="input" type="password" value="${esc(m.pass)}">
-          </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2 style="font-size:17px;">👤 ${isMentor ? 'All Profiles (Mentor Control)' : 'My Profile'}</h2>
+          <span class="pill ${isMentor ? 'pill-gold' : ''}">${isMentor ? '👑 Mentor Access' : '🎓 Student Access'}</span>
         </div>
-        <button type="button" id="saveProfBtn" class="btn btn-ig" style="width:100%;margin-top:12px;">💾 Save Profiles &amp; Passwords</button>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+          ${isMentor ? 'Mentor login se aap Student aur Mentor dono ki details aur passwords update kar sakte hain.' : 'Aap apna name, avatar aur password yahan se update kar sakte hain — update karte hi poore app mein change ho jayega.'}
+        </div>
+        ${profileCardsHtml}
+      </div>
+
+      <!-- INTERACTIVE APP GUIDE & COMPLETE LEARNING ROADMAP TUTORIAL -->
+      <div class="card" id="appGuideSection" style="border-color:rgba(45,212,191,0.36);background:linear-gradient(155deg,#09131a,#0e0e13);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2 style="font-size:17px;">📖 App Guide &amp; Learning Roadmap</h2>
+          <span class="pill pill-ig">Beginner Tutorial</span>
+        </div>
+        <p style="font-size:12.5px;color:#cbd5e1;margin-top:5px;line-height:1.5;">
+          Naye ho ya confuse lag raha hai? Yahan 2 minute mein samajh jao ki <strong>DATA ANALYTICS UNIVERSE</strong> ke har feature ko kaise use karna hai aur zero se job-ready kaise banna hai!
+        </p>
+
+        <details class="guide-acc" open>
+          <summary>🧭 1. Kya-Kya Feature Hai? (6 Tabs Tour)</summary>
+          <div class="guide-item"><strong>🏠 Feed:</strong> Daily 10-Min Micro-Win timer, 7-module Story Rings, featured carousel card, 1-3-7 gentle recall aur Mentor Corner notes.</div>
+          <div class="guide-item"><strong>📚 Sheets:</strong> Spiral-notebook swipeable 4-slide cards (1. Hinglish+English Concept → 2. SVG Diagram → 3. Syntax &amp; I/O Table → 4. Micro-Win &amp; Viva). Upar <strong>Any Situation → Fix (${getAllSituations().length})</strong> search se errors (#N/A, NULL, KeyError, 401) ka instant fix milega! <em>Tip: Double-tap card = ❤️ Mark Practiced!</em></div>
+          <div class="guide-item"><strong>🎬 Reels:</strong> Auto-play animated step-by-step explainers — SQL Execution Order, JOINs, Excel <code>$</code> lock, Power BI Filter Flow &amp; AI Agent architecture.</div>
+          <div class="guide-item"><strong>💻 Labs:</strong> 5 live simulators — MySQL Workbench (JOIN/GROUP BY + Practice CSV), editable Excel Grid (<code>=SUM</code>, <code>=SUMIF</code>, Pivot), Power BI Slicers, Python Pandas Notebook &amp; Prompt Studio.</div>
+          <div class="guide-item"><strong>🦉 Kalyugi:</strong> Hinglish AI Tutor Chat (built-in Local Brain + optional Free Gemini API Key) &amp; <strong>Live Data Analytics Agent</strong> (Swiggy/FinTel/Retail ya apni CSV upload karo → auto-clean → outliers → SVG chart + SQL/Python code!).</div>
+          <div class="guide-item"><strong>🛡️ Vault + Wellness:</strong> Profile settings, 🏆 Win Jar (proof of progress), Saved Bookmarks, AES-256 Sync, plus top bar mein <strong>🌿 Calm</strong> (4-7-8 breathing), <strong>🛸 UFO</strong> (1-hr water break), <strong>🐧 Critters</strong> (edge tips) &amp; <strong>🌙 FAB</strong> (Private Vault).</div>
+        </details>
+
+        <details class="guide-acc" open>
+          <summary>🗺️ 2. Kya, Kaise &amp; Kahan Se Seekhna Hai? (7-Step Order)</summary>
+          <div class="road-step"><div><strong>Step 1: 📊 Excel</strong> <span style="color:var(--muted);">(Days 8–21) — $, SUMIFS, XLOOKUP, Pivot</span></div><button type="button" class="btn btn-ghost btn-xs g-jump" data-mod="excel" data-tab="sheets">Open →</button></div>
+          <div class="road-step"><div><strong>Step 2: 🗄️ SQL (MySQL)</strong> <span style="color:var(--muted);">(Days 22–35) — Order, JOIN, CTE, Window</span></div><button type="button" class="btn btn-ghost btn-xs g-jump" data-mod="sql" data-tab="labs" data-lab="sql">Lab →</button></div>
+          <div class="road-step"><div><strong>Step 3: 📈 Power BI &amp; DAX</strong> <span style="color:var(--muted);">(Days 36–47) — Power Query, Star Schema, DAX</span></div><button type="button" class="btn btn-ghost btn-xs g-jump" data-mod="powerbi" data-tab="labs" data-lab="powerbi">Lab →</button></div>
+          <div class="road-step"><div><strong>Step 4: 🐍 Python &amp; Pandas</strong> <span style="color:var(--muted);">(Days 48–59) — Clean, GroupBy, EDA</span></div><button type="button" class="btn btn-ghost btn-xs g-jump" data-mod="python" data-tab="labs" data-lab="python">Lab →</button></div>
+          <div class="road-step"><div><strong>Step 5: 📐 Stats &amp; Viz</strong> <span style="color:var(--muted);">— Mean/Median, 68-95-99.7, Chart Rules</span></div><button type="button" class="btn btn-ghost btn-xs g-jump" data-mod="stats" data-tab="sheets">Open →</button></div>
+          <div class="road-step"><div><strong>Step 6: 🤖 AI &amp; AI Agents</strong> <span style="color:var(--muted);">(Days 60–70) — Prompts, RAG, Live Agent</span></div><button type="button" class="btn btn-ghost btn-xs g-jump" data-mod="ai" data-tab="kalyugi" data-kal="agent">Agent →</button></div>
+          <div class="road-step"><div><strong>Step 7: ⚡ Tech Basics</strong> <span style="color:var(--muted);">— Shortcuts, REST APIs, HTTP Codes, Cloud</span></div><button type="button" class="btn btn-ghost btn-xs g-jump" data-mod="tech_basics" data-tab="sheets">Open →</button></div>
+        </details>
+
+        <details class="guide-acc">
+          <summary>⏱️ 3. Roz Kaise Padhein? (Zero-Overwhelm Routine)</summary>
+          <div class="guide-item">1. <strong>Feed</strong> kholo → <strong>Start 10-Min Timer</strong> dabao (chhota step hi jeet hai!).</div>
+          <div class="guide-item">2. Us din ka <strong>1 Sheet card</strong> swipe karke padho aur <strong>1 Reel</strong> dekho.</div>
+          <div class="guide-item">3. <strong>Labs</strong> mein 1 query/formula khud chalao — galti ho to zero shame!</div>
+          <div class="guide-item">4. Double-tap ❤️ ya <strong>Mark Done</strong> dabao → Win Jar mein save ho jayega!</div>
+        </details>
+
+        <details class="guide-acc">
+          <summary>📲 4. iPhone 11, Android &amp; Windows Setup + Remember Me</summary>
+          <div class="guide-item"><strong>🍎 iPhone 11 (Safari):</strong> Share button (⬆️) tap karein → <strong>Add to Home Screen</strong> → full-screen app ready!</div>
+          <div class="guide-item"><strong>🤖 Android (Chrome):</strong> Menu (⋮) → <strong>Install app / Add to Home Screen</strong> (ya top bar ka 📲 Install button).</div>
+          <div class="guide-item"><strong>💻 Windows (Chrome/Edge):</strong> Address bar ke right side install icon (⊕) click karein → desktop app ready!</div>
+          <div class="guide-item"><strong>🔑 Remember Me:</strong> Login screen par <strong>"Remember me on this device"</strong> tick karein → us phone/PC par baar-baar login nahi karna padega. Lock karne ke liye top-right <strong>🔒</strong> dabayein.</div>
+        </details>
       </div>
 
       <div class="card">
@@ -1913,21 +2322,35 @@ th{background:#18181b;color:#5eead4;}
         <h2 style="font-size:17px;">🛡️ AES-256-GCM Encrypted Sync &amp; Backup</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
           <button type="button" id="vSyncBtn" class="btn btn-sm">🔄 Encrypted Sync Code</button>
-          <button type="button" id="vExpBtn" class="btn btn-ghost btn-sm">⬇️ Export .celestiavault</button>
-          <label class="btn btn-ghost btn-sm" style="cursor:pointer;">⬆️ Import Backup <input id="vImpInp" type="file" accept=".celestiavault,.txt" style="display:none;"></label>
+          <button type="button" id="vExpBtn" class="btn btn-ghost btn-sm">⬇️ Export .dauvault</button>
+          <label class="btn btn-ghost btn-sm" style="cursor:pointer;">⬆️ Import Backup <input id="vImpInp" type="file" accept=".dauvault,.sqluvault,.celestiavault,.txt" style="display:none;"></label>
         </div>
       </div>
     `;
 
+    // Enforce role-based saving (Student can ONLY edit own profile)
     document.getElementById('saveProfBtn').addEventListener('click', () => {
       state.profiles.student.name = document.getElementById('sName').value.trim() || 'Student';
       state.profiles.student.avatar = document.getElementById('sAv').value.trim() || '🦋';
       state.profiles.student.pass = document.getElementById('sPass').value.trim() || 'cosmic123';
-      state.profiles.mentor.name = document.getElementById('mName').value.trim() || 'Mentor';
-      state.profiles.mentor.avatar = document.getElementById('mAv').value.trim() || '🦚';
-      state.profiles.mentor.pass = document.getElementById('mPass').value.trim() || 'mentor123';
-      saveState(); refreshHeader(); showToast('✅ Profiles updated everywhere!');
+      if(isMentor){
+        state.profiles.mentor.name = document.getElementById('mName').value.trim() || 'Mentor';
+        state.profiles.mentor.avatar = document.getElementById('mAv').value.trim() || '🦚';
+        state.profiles.mentor.pass = document.getElementById('mPass').value.trim() || 'mentor123';
+      }
+      saveState(); refreshHeader(); renderVault(main);
+      showToast(isMentor ? '✅ Both profiles updated everywhere!' : '✅ Your profile updated everywhere!');
     });
+
+    // 1-tap roadmap jump buttons
+    main.querySelectorAll('.g-jump').forEach(btn => btn.addEventListener('click', () => {
+      if(btn.dataset.mod){ state.activeModule = btn.dataset.mod; saveState(); }
+      if(btn.dataset.lab) session.labsMode = btn.dataset.lab;
+      if(btn.dataset.kal) session.kalMode = btn.dataset.kal;
+      if(btn.dataset.tab === 'sheets') session.sheetsView = 'cards';
+      switchTab(btn.dataset.tab || 'sheets');
+    }));
+
     document.getElementById('addWinBtn').addEventListener('click', () => {
       const v = document.getElementById('customWinInp').value.trim(); if(!v) return;
       logWin(v); renderVault(main); showToast('🏆 Victory added to Win Jar!');
@@ -1936,7 +2359,7 @@ th{background:#18181b;color:#5eead4;}
     document.getElementById('vSyncBtn').addEventListener('click', openSyncModal);
     document.getElementById('vExpBtn').addEventListener('click', async () => {
       const enc = await encryptObj(state, session.roomPass);
-      downloadFile('sql_universe_backup.celestiavault', enc, 'text/plain');
+      downloadFile('data_analytics_universe_backup.dauvault', enc, 'text/plain');
       showToast('🛡️ Encrypted backup downloaded!');
     });
     document.getElementById('vImpInp').addEventListener('change', async (e) => {
@@ -1972,11 +2395,11 @@ th{background:#18181b;color:#5eead4;}
 
   function openCalmResetModal(){
     session.paused = true;
-    const stu = state.profiles.student.name;
+    const me = (state.profiles[session.roleKey] || state.profiles.student).name;
     openModal(`
       <div class="modal-head"><span class="pill">🌿 4-7-8 Calm Reset (Timer Paused)</span><button type="button" class="close-x">✕</button></div>
       <p style="text-align:center;font-size:13px;color:#cbd5e1;line-height:1.5;">
-        You are safe, ${esc(stu)}. Slow progress is real progress. Follow this gentle circle for 1 calm minute.
+        You are safe, ${esc(me)}. Slow progress is real progress. Follow this gentle circle for 1 calm minute.
       </p>
       <div id="breathOrb" class="breath-orb">Inhale 4s</div>
       <div id="breathSub" style="text-align:center;font-size:12.5px;color:#5eead4;font-weight:700;">Breathe in gently through your nose...</div>
@@ -2005,54 +2428,66 @@ th{background:#18181b;color:#5eead4;}
   }
 
   function openUfoCinematic(){
-    const stu = state.profiles.student.name;
+    const stu = (state.profiles[session.roleKey] || state.profiles.student).name;
     openModal(`
       <div class="modal-head"><span class="pill">🛸 1-Hour Cosmic Hydration Break</span><button type="button" class="close-x">✕</button></div>
       <div style="text-align:center;padding:8px 0;">
-        <svg viewBox="0 0 320 215" style="width:100%;max-width:320px;height:auto;">
-          <!-- Tractor beam -->
-          <polygon class="ufo-beam-tri" points="122,74 198,74 265,205 55,205" fill="url(#beamG)"/>
+        <svg id="ufoSvgScene" class="ufo-scene" viewBox="0 0 320 220" style="width:100%;max-width:320px;height:auto;overflow:visible;">
           <defs>
             <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.55"/>
+              <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.72"/>
+              <stop offset="55%" stop-color="#2dd4bf" stop-opacity="0.28"/>
               <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.04"/>
             </linearGradient>
+            <radialGradient id="domeG" cx="45%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.65"/>
+            </radialGradient>
           </defs>
-          <!-- Flying Saucer -->
+          <!-- Glowing Tractor Beam (deploys after saucer arrives) -->
+          <polygon class="ufo-beam-tri" points="122,72 198,72 268,210 52,210" fill="url(#beamG)"/>
+          <!-- Flying Saucer with chasing lights -->
           <g class="ufo-fly">
-            <ellipse cx="160" cy="48" rx="34" ry="20" fill="#67e8f9" opacity="0.78"/>
-            <ellipse cx="160" cy="60" rx="68" ry="18" fill="#334155" stroke="#38bdf8" stroke-width="2.5"/>
-            <circle cx="114" cy="60" r="4.5" fill="#fde047"/>
-            <circle cx="144" cy="66" r="4.5" fill="#f472b6"/>
-            <circle cx="176" cy="66" r="4.5" fill="#34d399"/>
-            <circle cx="206" cy="60" r="4.5" fill="#fde047"/>
+            <ellipse cx="160" cy="48" rx="34" ry="20" fill="url(#domeG)"/>
+            <ellipse cx="160" cy="60" rx="70" ry="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+            <ellipse cx="160" cy="70" rx="36" ry="7" fill="#0e7490" opacity="0.65"/>
+            <circle class="ufo-lt"  cx="112" cy="60" r="4.5" fill="#fde047"/>
+            <circle class="ufo-lt2" cx="143" cy="67" r="4.5" fill="#f472b6"/>
+            <circle class="ufo-lt3" cx="177" cy="67" r="4.5" fill="#34d399"/>
+            <circle class="ufo-lt4" cx="208" cy="60" r="4.5" fill="#fde047"/>
           </g>
-          <!-- Cute Male Alien handing sparkling water to Female Alien -->
-          <g transform="translate(95,126)">
-            <line x1="22" y1="4" x2="18" y2="-8" stroke="#4ade80" stroke-width="2.5"/><circle cx="18" cy="-10" r="3.5" fill="#fde047"/>
-            <line x1="34" y1="4" x2="38" y2="-8" stroke="#4ade80" stroke-width="2.5"/><circle cx="38" cy="-10" r="3.5" fill="#fde047"/>
-            <ellipse cx="28" cy="22" rx="18" ry="16" fill="#4ade80"/>
-            <ellipse cx="22" cy="20" rx="4" ry="6" fill="#0f172a"/><ellipse cx="34" cy="20" rx="4" ry="6" fill="#0f172a"/>
-            <circle cx="21" cy="18" r="1.4" fill="#fff"/><circle cx="33" cy="18" r="1.4" fill="#fff"/>
-            <path d="M23 28 Q28 32 33 28" stroke="#064e3b" stroke-width="2" fill="none"/>
-            <rect x="17" y="38" width="22" height="24" rx="9" fill="#0ea5e9"/>
-          </g>
-          <!-- Sparkling Water Glass -->
-          <g class="alien-cup" transform="translate(151,148)">
-            <rect x="0" y="0" width="16" height="22" rx="3" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.8"/>
-            <rect x="2" y="8" width="12" height="12" rx="2" fill="#0284c7"/>
-            <text x="1" y="-4" font-size="11">✨</text>
-          </g>
-          <!-- Cute Female Alien with starry bow -->
-          <g transform="translate(174,128)">
-            <line x1="22" y1="4" x2="18" y2="-7" stroke="#86efac" stroke-width="2.5"/><circle cx="18" cy="-9" r="3.5" fill="#f472b6"/>
-            <line x1="34" y1="4" x2="38" y2="-7" stroke="#86efac" stroke-width="2.5"/><circle cx="38" cy="-9" r="3.5" fill="#f472b6"/>
-            <circle cx="28" cy="6" r="5" fill="#f472b6"/>
-            <ellipse cx="28" cy="22" rx="17" ry="15" fill="#86efac"/>
-            <ellipse cx="22" cy="20" rx="3.8" ry="5.5" fill="#0f172a"/><ellipse cx="34" cy="20" rx="3.8" ry="5.5" fill="#0f172a"/>
-            <circle cx="21" cy="18" r="1.4" fill="#fff"/><circle cx="33" cy="18" r="1.4" fill="#fff"/>
-            <path d="M23 28 Q28 32 33 28" stroke="#be123c" stroke-width="2" fill="none"/>
-            <path d="M16 38 L40 38 L44 62 L12 62 Z" fill="#ec4899"/>
+          <!-- Cute Alien Couple + Water Glass + Rising Sparkles -->
+          <g class="ufo-couple">
+            <!-- Male Alien -->
+            <g transform="translate(95,126)">
+              <line x1="22" y1="4" x2="18" y2="-8" stroke="#4ade80" stroke-width="2.5"/><circle cx="18" cy="-10" r="3.5" fill="#fde047"/>
+              <line x1="34" y1="4" x2="38" y2="-8" stroke="#4ade80" stroke-width="2.5"/><circle cx="38" cy="-10" r="3.5" fill="#fde047"/>
+              <ellipse cx="28" cy="22" rx="18" ry="16" fill="#4ade80"/>
+              <ellipse cx="22" cy="20" rx="4" ry="6" fill="#0f172a"/><ellipse cx="34" cy="20" rx="4" ry="6" fill="#0f172a"/>
+              <circle cx="21" cy="18" r="1.4" fill="#fff"/><circle cx="33" cy="18" r="1.4" fill="#fff"/>
+              <path d="M23 28 Q28 32 33 28" stroke="#064e3b" stroke-width="2" fill="none"/>
+              <rect x="17" y="38" width="22" height="24" rx="9" fill="#0ea5e9"/>
+            </g>
+            <!-- Sparkling Water Glass -->
+            <g class="alien-cup" transform="translate(151,148)">
+              <rect x="0" y="0" width="16" height="22" rx="3" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.8"/>
+              <rect x="2" y="8" width="12" height="12" rx="2" fill="#0284c7"/>
+            </g>
+            <!-- Water-sipping rising sparkles -->
+            <text class="water-sparkle" x="150" y="142" font-size="12">✨</text>
+            <text class="water-sparkle ws2" x="166" y="138" font-size="10">💧</text>
+            <text class="water-sparkle ws3" x="142" y="134" font-size="11">⭐</text>
+            <!-- Female Alien with starry bow -->
+            <g transform="translate(174,128)">
+              <line x1="22" y1="4" x2="18" y2="-7" stroke="#86efac" stroke-width="2.5"/><circle cx="18" cy="-9" r="3.5" fill="#f472b6"/>
+              <line x1="34" y1="4" x2="38" y2="-7" stroke="#86efac" stroke-width="2.5"/><circle cx="38" cy="-9" r="3.5" fill="#f472b6"/>
+              <circle cx="28" cy="6" r="5" fill="#f472b6"/>
+              <ellipse cx="28" cy="22" rx="17" ry="15" fill="#86efac"/>
+              <ellipse cx="22" cy="20" rx="3.8" ry="5.5" fill="#0f172a"/><ellipse cx="34" cy="20" rx="3.8" ry="5.5" fill="#0f172a"/>
+              <circle cx="21" cy="18" r="1.4" fill="#fff"/><circle cx="33" cy="18" r="1.4" fill="#fff"/>
+              <path d="M23 28 Q28 32 33 28" stroke="#be123c" stroke-width="2" fill="none"/>
+              <path d="M16 38 L40 38 L44 62 L12 62 Z" fill="#ec4899"/>
+            </g>
           </g>
         </svg>
         <h3 style="color:#67e8f9;font-size:18px;margin-top:4px;">Hey ${esc(stu)}, Paani Pee Lo! 💧</h3>
@@ -2062,10 +2497,23 @@ th{background:#18181b;color:#5eead4;}
         <button type="button" id="ufoDrinkBtn" class="btn btn-ig" style="width:100%;margin-top:13px;">💧 +1 Glass Paani Pee Liya! 🚀</button>
       </div>
     `);
-    document.getElementById('ufoDrinkBtn').addEventListener('click', () => {
-      state.hydrationGlasses++; logWin('Hydration break completed with UFO couple 💧');
-      saveState(); refreshHeader(); closeModal();
-      showToast(`💧 Great ${stu}! Total ${state.hydrationGlasses} glass today.`);
+    let ufoClosing = false;
+    document.getElementById('ufoDrinkBtn').addEventListener('click', (ev) => {
+      if(ufoClosing) return;
+      ufoClosing = true;
+      const btn = ev.currentTarget;
+      btn.disabled = true;
+      btn.textContent = '🚀 Flying back to space...';
+      state.hydrationGlasses++;
+      logWin('Hydration break completed with UFO couple 💧');
+      saveState(); refreshHeader();
+      const sc = document.getElementById('ufoSvgScene');
+      const delay = state.motionOn && sc ? 620 : 120;
+      if(sc && state.motionOn) sc.classList.add('exiting');
+      setTimeout(() => {
+        closeModal();
+        showToast(`💧 Great ${stu}! Total ${state.hydrationGlasses} glass today.`);
+      }, delay);
     });
   }
 
@@ -2088,7 +2536,7 @@ th{background:#18181b;color:#5eead4;}
       <div class="modal-head"><h3 style="font-size:16px;">🔄 AES-256 Encrypted Sync</h3><button type="button" class="close-x">✕</button></div>
       <p style="font-size:12px;color:var(--muted);line-height:1.5;">Copy encrypted sync code &amp; paste on second device (same Sync Passphrase required).</p>
       <button type="button" id="cpSyncBtn" class="btn btn-ig" style="width:100%;margin-top:10px;">📋 Copy Encrypted Sync Code</button>
-      <textarea id="inSyncBox" class="code-area" placeholder="Paste SQLU1:... code here" style="margin-top:10px;"></textarea>
+      <textarea id="inSyncBox" class="code-area" placeholder="Paste DAU1:... / SQLU1:... code here" style="margin-top:10px;"></textarea>
       <button type="button" id="apSyncBtn" class="btn btn-gold" style="width:100%;margin-top:8px;">⬇️ Apply Sync Code</button>
     `);
     document.getElementById('cpSyncBtn').addEventListener('click', async () => {
@@ -2176,6 +2624,12 @@ th{background:#18181b;color:#5eead4;}
     session.deferredPrompt = null;
     document.getElementById('installPwaBtn').classList.add('hidden');
   });
+
+  // AUTO-LOGIN WHEN "REMEMBER ME" IS ACTIVE ON THIS DEVICE
+  const savedRem = loadRemember();
+  if(savedRem){
+    enterApp(savedRem.roleKey, savedRem.roomPass, true);
+  }
 })();
 </script>
 
