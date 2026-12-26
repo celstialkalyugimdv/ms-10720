@@ -1,8 +1,8 @@
-# DATA ANALYTICS UNIVERSE — Antigravity Master Blueprint (v8)
+# DATA ANALYTICS UNIVERSE — Antigravity Master Blueprint (v9)
 
 ## Repository File Map
-- `index.html` — Single-shell Instagram OLED Dark PWA (`DATA ANALYTICS UNIVERSE`) with 6 tabs: Feed, Sheets, Reels, Labs, Kalyugi (+ Live Data Analytics AI Agent), and Vault (Role-Based Profiles + Interactive Guide & Roadmap).
-- `manifest.json` & `sw.js` (`CACHE_NAME = 'data-analytics-universe-v8'`) — Native Android/iOS/Desktop PWA install + offline caching of all 7 modular course files.
+- `index.html` — Single-shell Instagram OLED Dark PWA (`DATA ANALYTICS UNIVERSE`) with 6 tabs: Feed, Sheets (Carousels + Word Dictionary + Laptop & F1–F12 Keys + Situation Search), Reels, Labs, Kalyugi (+ Live Data Analytics AI Agent), and Vault (Role-Based Profiles + Interactive Guide & Roadmap).
+- `manifest.json` & `sw.js` (`CACHE_NAME = 'data-analytics-universe-v9'`) — Native Android/iOS/Desktop PWA install + offline caching of all 7 modular course files.
 - `icon-192.png`, `icon-512.png` — Custom OLED Black + Instagram-Cosmic Gradient Ring Morpankh emblem.
 - 7 Deduplicated, Cross-Verified Modular Course Data Files (synthesized from 234 study screenshots):
   1. `data_excel.js`

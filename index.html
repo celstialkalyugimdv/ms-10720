@@ -14,18 +14,21 @@
 <style>
 :root{
   --bg:#000000;
-  --surface:#121212;
-  --surface2:#1a1a1f;
-  --border:#262626;
-  --border-glow:rgba(45,212,191,0.32);
-  --ig-grad:linear-gradient(135deg,#feda75 0%,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5 100%);
-  --cosmic-grad:linear-gradient(135deg,#14b8a6,#2563eb);
+  --surface:#12101c;
+  --surface2:#1b172b;
+  --border:#33284a;
+  --border-glow:rgba(225,48,108,0.45);
+  --ig-grad:linear-gradient(135deg,#fcaf45 0%,#f77737 22%,#e1306c 52%,#c13584 74%,#833ab4 90%,#405de6 100%);
+  --ig-soft:linear-gradient(135deg,rgba(252,175,69,0.14),rgba(225,48,108,0.16),rgba(131,58,180,0.18));
+  --cosmic-grad:linear-gradient(135deg,#06b6d4 0%,#3b82f6 52%,#8b5cf6 100%);
   --cyan:#22d3ee;
   --teal:#14b8a6;
   --gold:#facc15;
   --rose:#fb7185;
-  --txt:#f5f5f5;
-  --muted:#a1a1aa;
+  --pink:#ec4899;
+  --purple:#a855f7;
+  --txt:#fafafa;
+  --muted:#b4b4c4;
   --paper:#fdfaf3;
   --paper-ink:#1e293b;
 }
@@ -35,12 +38,14 @@ html,body{
   font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;
   min-height:100vh;min-height:100dvh;overflow-x:hidden;
 }
-#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.7;}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.75;}
 .ambient-glow{
   position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
-    radial-gradient(circle at 12% 10%, rgba(214,41,118,0.09), transparent 38%),
-    radial-gradient(circle at 88% 82%, rgba(20,184,166,0.11), transparent 42%);
+    radial-gradient(circle at 8% 8%, rgba(225,48,108,0.22), transparent 38%),
+    radial-gradient(circle at 92% 14%, rgba(247,119,55,0.17), transparent 34%),
+    radial-gradient(circle at 18% 86%, rgba(131,58,180,0.21), transparent 40%),
+    radial-gradient(circle at 88% 82%, rgba(6,182,212,0.20), transparent 42%);
 }
 .hidden{display:none!important;}
 .btn{
@@ -49,29 +54,32 @@ html,body{
   white-space:nowrap;flex-shrink:0;
   transition:transform .16s cubic-bezier(.22,1,.36,1), opacity .15s ease, box-shadow .2s ease;color:#fff;
   background:var(--cosmic-grad);touch-action:manipulation;
+  box-shadow:0 4px 14px rgba(59,130,246,0.28);
 }
 .btn:active{transform:scale(0.95);}
 .btn-ig{
-  background:linear-gradient(135deg,#f59e0b 0%,#ea580c 22%,#d62976 58%,#962fbf 85%,#4f5bd5 100%);
+  background:var(--ig-grad);
   text-shadow:0 1px 2px rgba(0,0,0,0.42);
-  box-shadow:0 4px 16px rgba(214,41,118,0.28);
+  box-shadow:0 4px 18px rgba(225,48,108,0.4);
 }
-.btn-ghost{background:#18181b;border:1px solid var(--border);color:var(--txt);}
-.btn-gold{background:linear-gradient(135deg,#ca8a04,#ea580c);text-shadow:0 1px 2px rgba(0,0,0,0.35);}
-.btn-rose{background:linear-gradient(135deg,#be123c,#9333ea);text-shadow:0 1px 2px rgba(0,0,0,0.35);}
+.btn-ghost{background:rgba(24,20,38,0.92);border:1px solid rgba(168,85,247,0.34);color:var(--txt);box-shadow:none;}
+.btn-gold{background:linear-gradient(135deg,#f59e0b,#ea580c);text-shadow:0 1px 2px rgba(0,0,0,0.35);box-shadow:0 4px 14px rgba(245,158,11,0.32);}
+.btn-rose{background:linear-gradient(135deg,#e11d48,#9333ea);text-shadow:0 1px 2px rgba(0,0,0,0.35);box-shadow:0 4px 14px rgba(225,29,72,0.34);}
 .btn-sm{padding:6px 11px;font-size:12px;border-radius:10px;}
 .btn-xs{padding:4px 9px;font-size:11px;border-radius:8px;}
 .input{
   width:100%;padding:12px 14px;border-radius:12px;
-  background:#09090b;border:1px solid #2e2e34;color:#fff;font-size:14.5px;outline:none;
+  background:#0a0912;border:1px solid #352c4a;color:#fff;font-size:16px;outline:none;
   transition:border-color .18s ease, box-shadow .18s ease;
 }
-.input:focus{border-color:#22d3ee;box-shadow:0 0 0 2px rgba(34,211,238,0.18);}
+.input:focus{border-color:#ec4899;box-shadow:0 0 0 2px rgba(236,72,153,0.22);}
 .card{
   --rx:0deg;--ry:0deg;--tz:0px;
-  background:rgba(18,18,20,0.92);border:1px solid var(--border);border-radius:18px;
-  padding:15px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  background:linear-gradient(155deg,rgba(26,18,40,0.93),rgba(13,15,28,0.95));
+  border:1px solid rgba(168,85,247,0.3);border-radius:20px;
+  padding:15px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   contain:layout style;
+  box-shadow:0 10px 28px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
   transition:transform .26s cubic-bezier(.22,1,.36,1), border-color .22s ease, box-shadow .26s ease;
 }
 .motion-on .card{
@@ -501,6 +509,106 @@ body:not(.motion-on) .ufo-scene .ufo-couple{opacity:1!important;animation:none!i
 }
 .grid-2{display:grid;grid-template-columns:1fr;gap:10px;}
 @media(min-width:620px){.grid-2{grid-template-columns:1fr 1fr;}}
+/* ============ VIBRANT INSTAGRAM GLOW OVERRIDES ============ */
+.topbar{
+  background:linear-gradient(180deg,rgba(12,6,22,0.96),rgba(4,4,10,0.93));
+  border-bottom:1px solid rgba(225,48,108,0.28);
+  box-shadow:0 4px 20px rgba(131,58,180,0.16);
+}
+.ig-wordmark{
+  background:linear-gradient(90deg,#fcaf45,#f77737,#e1306c,#c084fc,#38bdf8);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.story-ring{background:var(--ig-grad);}
+.story-item[data-mod="sql"] .story-ring{background:linear-gradient(135deg,#a855f7,#ec4899,#38bdf8);}
+.story-item[data-mod="excel"] .story-ring{background:linear-gradient(135deg,#10b981,#84cc16,#22d3ee);}
+.story-item[data-mod="powerbi"] .story-ring{background:linear-gradient(135deg,#facc15,#f97316,#ef4444);}
+.story-item[data-mod="python"] .story-ring{background:linear-gradient(135deg,#fb923c,#ec4899,#8b5cf6);}
+.story-item[data-mod="stats"] .story-ring{background:linear-gradient(135deg,#06b6d4,#3b82f6,#a855f7);}
+.story-item[data-mod="ai"] .story-ring{background:linear-gradient(135deg,#f43f5e,#d946ef,#6366f1);}
+.story-item[data-mod="tech_basics"] .story-ring{background:linear-gradient(135deg,#38bdf8,#14b8a6,#facc15);}
+.story-item.active .story-ring{transform:scale(1.08);box-shadow:0 0 22px rgba(225,48,108,0.62);}
+.ig-post{
+  background:linear-gradient(180deg,#110c1c,#090910);
+  border:1px solid rgba(225,48,108,0.28);
+  box-shadow:0 12px 32px rgba(0,0,0,0.5);
+}
+.ig-post-head,.ig-actions,.ig-dots{background:rgba(13,9,22,0.96);border-color:rgba(168,85,247,0.22);}
+.ig-dot.on{background:linear-gradient(90deg,#f77737,#e1306c,#833ab4);}
+.bottom-nav{
+  background:linear-gradient(180deg,rgba(14,8,24,0.96),rgba(0,0,0,0.99));
+  border-top:1px solid rgba(225,48,108,0.28);
+  box-shadow:0 -4px 20px rgba(131,58,180,0.18);
+}
+.nav-btn.active{color:#fff;}
+.nav-btn.active span:last-child{
+  background:linear-gradient(90deg,#fcaf45,#f472b6,#38bdf8);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-btn.active .ico{transform:scale(1.16);filter:drop-shadow(0 0 10px rgba(225,48,108,0.75));}
+.chip{background:rgba(28,20,44,0.92);border-color:rgba(168,85,247,0.28);}
+.chip.on{
+  background:linear-gradient(135deg,rgba(225,48,108,0.26),rgba(131,58,180,0.28),rgba(6,182,212,0.24));
+  border-color:#f472b6;color:#fdf2f8;box-shadow:0 0 14px rgba(225,48,108,0.26);
+}
+.modal-card{
+  background:linear-gradient(160deg,#160f26,#0b0d18);
+  border:1px solid rgba(225,48,108,0.34);
+  box-shadow:0 24px 70px rgba(0,0,0,0.92), 0 0 36px rgba(131,58,180,0.22);
+}
+
+/* ============ CLICKABLE GLOSSARY WORD HIGHLIGHT ============ */
+.gword{
+  cursor:pointer;font-weight:700;padding:0 2px;border-radius:4px;
+  border-bottom:1.5px dotted #e1306c;
+  color:#0369a1;background:rgba(225,48,108,0.08);
+  transition:background .15s ease, transform .12s ease;
+}
+.gword:hover,.gword:active{background:rgba(225,48,108,0.22);}
+.card .gword,.guide-item .gword,.agent-step .gword,.msg .gword{
+  color:#67e8f9;background:rgba(236,72,153,0.16);border-bottom-color:#f472b6;
+}
+
+/* ============ WORD DICTIONARY & LAPTOP F1-F12 KEYBOARD ============ */
+.dict-card{
+  padding:12px 13px;border-radius:15px;
+  background:linear-gradient(145deg,rgba(26,18,44,0.92),rgba(14,18,32,0.95));
+  border:1px solid rgba(168,85,247,0.3);
+  transition:border-color .16s ease, transform .16s ease;
+}
+.dict-card:hover{border-color:#ec4899;}
+.dict-term{font-size:15px;font-weight:900;color:#fde047;}
+.fkey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;}
+@media(min-width:520px){.fkey-grid{grid-template-columns:repeat(4,1fr);}}
+.fkey-card{
+  padding:10px 8px;border-radius:14px;border:1.5px solid rgba(255,255,255,0.16);
+  background:linear-gradient(145deg,#1d1433,#0e1629);color:#fff;cursor:pointer;text-align:center;
+  transition:transform .14s cubic-bezier(.22,1,.36,1), box-shadow .16s ease, border-color .16s ease;
+  touch-action:manipulation;
+}
+.fkey-card:active{transform:scale(0.93);}
+.fkey-card.star{border-color:rgba(250,204,21,0.65);box-shadow:0 0 14px rgba(250,204,21,0.2);}
+.fkey-cap{
+  display:inline-block;padding:3px 9px;border-radius:8px;font-family:ui-monospace,monospace;
+  font-size:13px;font-weight:900;color:#fff;margin-bottom:5px;
+  box-shadow:0 3px 0 rgba(0,0,0,0.45);
+}
+.fkey-lbl{font-size:10.5px;font-weight:700;color:#e4e4e7;line-height:1.25;}
+.sc-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 12px;border-radius:13px;background:rgba(16,12,28,0.92);
+  border:1px solid rgba(56,189,248,0.22);margin-top:7px;
+}
+.kbd-wrap{display:flex;align-items:center;gap:4px;flex-wrap:wrap;flex-shrink:0;}
+.kbd{
+  display:inline-block;padding:3px 7px;border-radius:7px;font-family:ui-monospace,monospace;
+  font-size:11px;font-weight:800;color:#fef08a;
+  background:linear-gradient(180deg,#2e2548,#19142b);
+  border:1px solid rgba(192,132,252,0.5);box-shadow:0 2px 0 #090612;
+}
+.sc-desc{font-size:12.5px;color:#e4e4e7;flex:1;min-width:140px;line-height:1.35;}
+.sc-cat{font-size:10px;color:#f9a8d4;font-weight:700;}
+
 @media(prefers-reduced-motion:reduce){
   .tab-view-enter,.modal-card,.critter svg,.ufo-scene .ufo-fly,.ufo-scene .ufo-beam-tri,.ufo-scene .water-sparkle{animation:none!important;}
   .ufo-scene .ufo-beam-tri,.ufo-scene .ufo-couple{opacity:1!important;}
@@ -595,6 +703,8 @@ body:not(.motion-on) .ufo-scene .ufo-couple{opacity:1!important;animation:none!i
       <button type="button" id="critterToggleBtn" class="btn btn-ghost btn-xs">🐧 Critters</button>
       <button type="button" id="testUfoBtn" class="btn btn-ghost btn-xs">🛸 UFO</button>
       <button type="button" id="winJarQuickBtn" class="btn btn-ghost btn-xs">🏆 Wins</button>
+      <button type="button" id="dictQuickBtn" class="btn btn-ghost btn-xs">📖 Dict</button>
+      <button type="button" id="keysQuickBtn" class="btn btn-ghost btn-xs">⌨️ Keys</button>
       <button type="button" id="guideQuickBtn" class="btn btn-ghost btn-xs">❓ Guide</button>
       <button type="button" id="installPwaBtn" class="btn btn-gold btn-xs hidden">📲 Install</button>
     </div>
@@ -732,6 +842,178 @@ body:not(.motion-on) .ufo-scene .ufo-couple{opacity:1!important;animation:none!i
       .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
       .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
+
+  // ---------------- CLICKABLE WORD DICTIONARY (GLOSSARY — 58 BASIC TO AI TERMS) ----------------
+  const GLOSSARY = [
+    { w:'Desktop', cat:'Laptop Basics', mean:'Laptop on hone ke baad jo pehli main screen dikhti hai.', why:'Roz ke zaroori folders aur shortcuts yahan se turant khulte hain.', analogy:'Aapki study table jahan kaam ki files rakhi hoti hain.', ex:'Desktop/Data_Analytics/ folder banayein.' },
+    { w:'Taskbar', cat:'Laptop Basics', mean:'Screen ke bilkul neeche wali patti jahan khule hue apps aur Start button dikhte hain.', why:'1 click mein Excel, Chrome aur MySQL ke beech switch karne ke liye.', analogy:'Desk par side mein rakhe hue open registers ki patti.', ex:'Excel & Chrome icon Taskbar par Pin karein.' },
+    { w:'File Explorer', cat:'Laptop Basics', mean:'Laptop ki saari files aur folders dekhne/manage karne ka main app.', why:'Downloads, Desktop aur Documents dhoondhne aur organize karne ke liye.', analogy:'Poore ghar ki almirah ka index gate.', ex:'Shortcut: Win + E dabate hi khulta hai!' },
+    { w:'Folder', cat:'Laptop Basics', mean:'Files ko group karke rakhne ka digital dibba.', why:'Taaki 100 files ek jagah mix na hon — kaam 5x fast milta hai.', analogy:'Almirah ka alag drawer (Raw / Clean / Final).', ex:'01_Raw, 02_Cleaned, 03_Output folders.' },
+    { w:'ZIP File', cat:'Laptop Basics', mean:'Kai files ko dabakar ek chhoti compressed file banana.', why:'Email/WhatsApp par badi files tezi se bhejne ke liye.', analogy:'Kapde vacuum bag mein pack karna.', ex:'Right-click → Extract All se pehle unzip karein!' },
+    { w:'File Extension', cat:'Laptop Basics', mean:'File ke naam ke aakhir mein dot ke baad ka code (.csv, .xlsx, .pdf).', why:'Laptop ko batata hai ki file kis software mein kholni hai.', analogy:'File ke upar laga label ("Ye Excel hai", "Ye Video hai").', ex:'.csv (table), .xlsx (Excel), .pbix (Power BI), .py (Python).' },
+    { w:'Task Manager', cat:'Laptop Basics', mean:'Laptop par chal rahe sabhi apps, CPU aur RAM check karne ka control panel.', why:'Jab koi app hang/freeze ho jaye to bina restart kiye band karne ke liye.', analogy:'School monitor jo batata hai kaun zyada shor (RAM) kar raha hai.', ex:'Shortcut: Ctrl + Shift + Esc → End Task.' },
+    { w:'RAM', cat:'Laptop Basics', mean:'Random Access Memory — laptop ki temporary tez kaam karne wali memory.', why:'Zyada RAM = Excel, Chrome aur Power BI bina hang hue saath chalenge.', analogy:'Study table ka size (jitni badi table, utni zyada books open!).', ex:'Data Analytics ke liye 8GB–16GB RAM best hai.' },
+    { w:'Shortcut', cat:'Laptop Basics', mean:'Keyboard ki 2–3 keys ek saath dabakar kaam 1 second mein karna.', why:'Mouse se baar-baar click karne ka time bachata hai — speed 3x!', analogy:'Lamba chakkar kaatne ki jagah seedhi gali lena.', ex:'Ctrl+C (Copy), Ctrl+V (Paste), Ctrl+Z (Undo).' },
+    { w:'Undo', cat:'Laptop Basics', mean:'Galti se hua pichla kaam turant wapas pehle jaisa karna.', why:'Darr khatam! Kuch galat delete ho jaye to 1 second mein wapas aa jata hai.', analogy:'Time machine button jo 1 step peeche le jaye.', ex:'Ctrl + Z (Undo) | Ctrl + Y (Redo).' },
+    { w:'Clipboard', cat:'Laptop Basics', mean:'Jis jagah Copy/Cut ki hui cheez temporary save rehti hai.', why:'Pichli 15–20 copy ki gayi cheezein dobara paste karne ke liye.', analogy:'Haath mein pakda chhota notepad.', ex:'Win + V dabao → Clipboard History ON!' },
+    { w:'CSV', cat:'Data Basics', mean:'Comma-Separated Values — plain text table file jo har data tool mein khulti hai.', why:'Universal format hai: Excel, SQL, Power BI aur Python sab ise read karte hain.', analogy:'Simple register jisme har column comma (,) se alag ho.', ex:'sales_data.csv ko Excel ya Pandas mein load karein.' },
+    { w:'Cloud', cat:'Tech', mean:'Internet par online storage (Google Drive, GitHub) jahan files safe rehti hain.', why:'Laptop kharab/gum ho jaye tab bhi aapka kaam kahin se bhi mil jata hai.', analogy:'Online bank locker.', ex:'Practice projects Google Drive/GitHub par backup karein.' },
+    { w:'HTTPS', cat:'Tech', mean:'Encrypted secure website connection (lock icon 🔒).', why:'Taaki password, UPI details aur API keys beech mein koi hack na kar sake.', analogy:'Sealed envelope mein chithi bhejna.', ex:'https://... safe hai, plain http:// unsafe.' },
+    { w:'DNS', cat:'Tech', mean:'Domain Name System — website naam ko IP number mein badalne wali phonebook.', why:'Aapko numbers yaad nahi rakhne padte, bas naam type karo.', analogy:'Phone contacts (Naam → Number).', ex:'google.com → 142.250.xxx.xxx' },
+    { w:'API', cat:'Tech', mean:'Application Programming Interface — do softwares ko aapas mein baat karane wala bridge.', why:'Live data/AI features (jaise Gemini) apne app mein jodne ke liye.', analogy:'Restaurant ka Waiter (aapka order kitchen/server tak le jata hai).', ex:'GET /orders (data lao), POST /chat (naya bhejo).' },
+    { w:'API Key', cat:'Tech', mean:'Ek secret digital chabi jo aapke app ko server/AI se connect karti hai.', why:'Server verify karta hai ki request authorized user se aa rahi hai.', analogy:'Hotel ka keycard jo sirf aapka room kholta hai.', ex:'Google AI Studio se free Gemini key lekar Kalyugi mein save karein.' },
+    { w:'Webhook', cat:'Tech', mean:'Event hone par server khud aapko instant alert bhej deta hai (Push).', why:'Baar-baar refresh/check karne ki zaroorat nahi padti.', analogy:'Order aate hi mobile par bell bajna.', ex:'Razorpay payment success webhook alert.' },
+    { w:'Cell', cat:'Excel', mean:'Excel sheet mein 1 row aur 1 column ka chhota box (jaise A1, B2).', why:'Har number, text aur formula kisi cell ke andar rehta hai.', analogy:'Chess board ka ek single square.', ex:'B2 mein =SUM(B3:B10) likhein.' },
+    { w:'Formula', cat:'Excel', mean:'Equal (=) sign se shuru hone wala calculation command.', why:'Numbers badalne par answer apne aap update ho jata hai.', analogy:'Smart calculator jise rule sikha diya ho.', ex:'=AVERAGE(C2:C20)' },
+    { w:'VLOOKUP', cat:'Excel', mean:'Vertical Lookup — ek table se ID match karke doosri table se value laana.', why:'Manual copy-paste khatam karke 10,000 rows 1 second mein milane ke liye.', analogy:'Phonebook mein naam dhoondh kar number nikalna.', ex:'=VLOOKUP(A2, Sheet2!$A:$D, 3, FALSE)' },
+    { w:'XLOOKUP', cat:'Excel', mean:'VLOOKUP ka modern upgrade jo LEFT aur RIGHT dono taraf lookup karta hai.', why:'Column insert karne par formula nahi toot-ta aur built-in "Not Found" deta hai.', analogy:'Smart search bar jo har direction mein exact match laye.', ex:'=XLOOKUP(A2, E:E, B:B, "Not Found")' },
+    { w:'Pivot Table', cat:'Excel', mean:'Hazaaron rows ka summary report drag-and-drop se banane ka tool.', why:'Bina ek bhi formula likhe 10 second mein City/Month report ready!', analogy:'Bade bazaar ke 5,000 bills ko turant category-wise total kar dena.', ex:'Insert → PivotTable (Alt + N + V).' },
+    { w:'SUMIFS', cat:'Excel', mean:'Multiple conditions lagakar numbers ka total nikalne ka formula.', why:'Jab manager pooche "Sirf Delhi ke Delivered orders ka total batao!"', analogy:'Chhalni se 2 filters lagakar bill jorna.', ex:'=SUMIFS(Sales, City, "Delhi", Status, "Delivered")' },
+    { w:'Data Cleaning', cat:'Excel', mean:'Duplicate, blank, extra spaces aur galat spelling wale data ko saaf karna.', why:'Ganda data = galat report! Analyst ka 60% time cleaning mein lagta hai.', analogy:'Sabzi banane se pehle dho kar kaatna.', ex:'TRIM() + PROPER() + Remove Duplicates.' },
+    { w:'KPI', cat:'Stats & Viz', mean:'Key Performance Indicator — business health dikhane wala sabse zaroori number.', why:'Manager ko 1000 rows ki jagah 4 main numbers se turant decision lene ke liye.', analogy:'Car ka speedometer aur fuel gauge.', ex:'Revenue, Profit Margin %, Churn Rate.' },
+    { w:'Mean', cat:'Stats & Viz', mean:'Saare numbers ko jod kar total count se divide karna (Normal Average).', why:'Symmetric data ka typical value nikalne ke liye.', analogy:'5 doston ke ₹ paise barabar baant dena.', ex:'[10, 20, 30] → Mean = 20.' },
+    { w:'Median', cat:'Stats & Viz', mean:'Numbers ko sort karne ke baad bilkul beech wali value.', why:'Jab data mein extreme outlier (jaise 1 CEO salary) ho to Mean jhoot bolta hai — Median sach batata hai!', analogy:'Height-wise line mein bilkul beech khada student.', ex:'[10, 20, 1000] → Median = 20 (Mean 343 galat lagta!).' },
+    { w:'Outlier', cat:'Stats & Viz', mean:'Baaki normal data se bahut zyada alag/extreme value.', why:'Fraud pakadne, typing mistakes fix karne aur galat average bachane ke liye.', analogy:'10 students mein ₹5L salary aur 1 ki ₹5Cr.', ex:'UPI ₹500 normal, achanak ₹85,000 → Outlier alert!' },
+    { w:'Correlation', cat:'Stats & Viz', mean:'Do numbers ek saath kitna badhte ya ghat-te hain (-1 se +1 tak).', why:'Relation dhoondhne ke liye — par yaad rakho: Correlation ≠ Causation!', analogy:'Garmi badhne par Ice-Cream aur AC dono badhna.', ex:'Ad Spend ↑ → Sales ↑ (+0.85 positive).' },
+    { w:'Database', cat:'SQL', mean:'Structured tables ka bada system jahan lakhon-crore records safe rehte hain.', why:'Excel 10L rows par hang hota hai; Database crore rows seconds mein chalata hai.', analogy:'Badi digital library jahan har book ka shelf number fix hai.', ex:'MySQL, PostgreSQL, SQL Server.' },
+    { w:'Primary Key', cat:'SQL', mean:'Har row ki unique pehchaan (no duplicate, no NULL).', why:'Taaki har customer/order alag pehchana ja sake aur galat mix na ho.', analogy:'Har citizen ka unique Aadhaar number.', ex:'customer_id INT PRIMARY KEY' },
+    { w:'Foreign Key', cat:'SQL', mean:'Ek table ka column jo doosri table ki Primary Key se juda ho.', why:'Do tables ko safe tarike se aapas mein link (JOIN) karne ke liye.', analogy:'Order par likha Customer ID jo Customer register se juda ho.', ex:'orders.cust_id → customers.cust_id' },
+    { w:'SELECT', cat:'SQL', mean:'Database se data nikalne aur dekhne ka main command.', why:'Har read query SELECT se shuru hoti hai.', analogy:'Waiter ko batana menu se kaun si dish laani hai.', ex:'SELECT city, amount FROM sales;' },
+    { w:'WHERE', cat:'SQL', mean:'Raw rows ko condition ke hisaab se filter karna (GROUP BY se pehle).', why:'Sirf zaroori records (e.g. Delhi, 2026) rakhne ke liye.', analogy:'Chhalni se sirf kaam ke daane alag karna.', ex:"WHERE city = 'Delhi' AND status = 'Completed'" },
+    { w:'GROUP BY', cat:'SQL', mean:'Same category ki rows ko ek bucket mein jod kar SUM/COUNT nikalna.', why:'City-wise ya Category-wise totals banane ke liye.', analogy:'Notes ko ₹100, ₹200, ₹500 ke bundles mein alag ginn-na.', ex:'SELECT city, SUM(amount) FROM sales GROUP BY city;' },
+    { w:'HAVING', cat:'SQL', mean:'GROUP BY ke baad bane hue groups ko filter karna.', why:'Kyunki WHERE mein SUM()/COUNT() allow nahi hota!', analogy:'Bundles ginn-ne ke baad sirf ₹5000+ wale bundles rakhna.', ex:'HAVING SUM(amount) > 25000' },
+    { w:'JOIN', cat:'SQL', mean:'Do ya zyada tables ko common key column se jorna.', why:'Customer naam ek table mein aur Orders doosri mein hote hain.', analogy:'Student list aur Marks list ko Roll Number se milana.', ex:'INNER JOIN, LEFT JOIN, LEFT ANTI-JOIN.' },
+    { w:'NULL', cat:'SQL', mean:'Missing ya Unknown value (yeh 0 ya empty space "" nahi hota!).', why:'Kabhi `= NULL` kaam nahi karta — hamesha `IS NULL` ya `COALESCE()` lagate hain.', analogy:'Form mein koi box khaali chhod dena.', ex:'WHERE phone IS NULL | COALESCE(disc, 0)' },
+    { w:'CTE', cat:'SQL', mean:'Common Table Expression — WITH clause se banne wali readable temporary table.', why:'Badi complex query ko 2–3 easy steps mein todne ke liye.', analogy:'Maths exam mein rough sheet par step-1 solve karna.', ex:'WITH top_sales AS (SELECT ...) SELECT * FROM top_sales;' },
+    { w:'Window Function', cat:'SQL', mean:'Rows bina collapse kiye Rank ya Running Total nikalna.', why:'Top-3 per city, 2nd highest salary aur MoM growth ke liye interview favorite!', analogy:'Class ke har student ke naam ke aage uski Rank likhna.', ex:'DENSE_RANK() OVER (PARTITION BY city ORDER BY spend DESC)' },
+    { w:'Power BI', cat:'Power BI', mean:'Microsoft ka visual BI tool jo raw data ko live dashboards mein badalta hai.', why:'CEO/Managers ke liye auto-refresh interactive KPI reports banane ke liye.', analogy:'Simple Excel table ko car ke smart cockpit dashboard jaisa banana.', ex:'Sales Executive Dashboard (.pbix).' },
+    { w:'Power Query', cat:'Power BI', mean:'Data load hone se pehle automatically clean aur transform karne ka engine.', why:'Ek baar steps set karo — agle mahine sirf Refresh dabao!', analogy:'Automatic washing machine.', ex:'Unpivot Columns, Split, Trim, Change Type.' },
+    { w:'DAX', cat:'Power BI', mean:'Data Analysis Expressions — Power BI ki formula language.', why:'Dynamic Measures (YoY Growth %, % Share) banane ke liye.', analogy:'Excel formulas ka turbo version jo poore tables par chalta hai.', ex:'Total Sales = SUM(Sales[Amount])' },
+    { w:'Star Schema', cat:'Power BI', mean:'Beech mein 1 Fact Table (numbers) aur chaaron taraf Dimension Tables.', why:'Dashboard 5x fast chalta hai aur relationships kabhi confuse nahi hotin.', analogy:'Suraj (Fact) beech mein aur planets (Dim) chaaron taraf.', ex:'Dim_Date (1) ➔ (*) Fact_Sales.' },
+    { w:'Python', cat:'Python', mean:'Simple English-jaisi coding language jo Data & AI ki king hai.', why:'10 lakh rows seconds mein clean, automate aur analyze karne ke liye.', analogy:'Swiss Army knife jo har data kaam kar de.', ex:'print("Namaste Data World!")' },
+    { w:'Variable', cat:'Python', mean:'Kisi value ko naam dekar memory mein store karne ka dabba.', why:'Taaki value baar-baar reuse aur update kar sakein.', analogy:'Kitchen jar par "Sugar" ka label lagana.', ex:'revenue = 45000' },
+    { w:'List', cat:'Python', mean:'Square brackets [ ] mein order ke saath kai items rakhna.', why:'Cities, scores ya items ki editable collection banane ke liye.', analogy:'Numbered shopping list.', ex:"cities = ['Delhi', 'Pune', 'Mumbai']" },
+    { w:'Dictionary', cat:'Python', mean:'Curly braces { } mein key:value ke jode store karna.', why:'Fast lookup aur JSON/API data handle karne ke liye.', analogy:'Asli dictionary (Word → Meaning).', ex:"emp = {'name':'Riya', 'role':'Analyst'}" },
+    { w:'Pandas', cat:'Python', mean:'Python ki sabse popular library jo Excel-jaisi DataFrames handle karti hai.', why:'Cleaning, merging, filtering aur groupby ek line mein karne ke liye.', analogy:'Super-fast Excel jo bina hang hue lakhon rows chalaye.', ex:"df = pd.read_csv('sales.csv'); df.head()" },
+    { w:'DataFrame', cat:'Python', mean:'Pandas mein rows aur columns wali 2D table.', why:'Python mein poori CSV/SQL table ek variable mein store karne ke liye.', analogy:'Python ke andar khuli hui smart Excel sheet.', ex:"df.groupby('city')['sales'].sum()" },
+    { w:'EDA', cat:'Python', mean:'Exploratory Data Analysis — charts & summary se patterns aur errors pakadna.', why:'Dashboard ya ML model banane se pehle data ki asli kahani samajhne ke liye.', analogy:'Doctor ki full checkup report.', ex:'df.info(), df.describe(), df.isna().sum()' },
+    { w:'Prompt Engineering', cat:'AI & GenAI', mean:'AI ko clear Role, Context, Task, Format & Guardrail dekar best answer nikalna.', why:'Vague prompt = average answer; R-C-T-F-G prompt = pro analyst output!', analogy:'Chef ko exact recipe aur spice level batana.', ex:'Role: Senior Analyst. Schema: orders(...). Task: ...' },
+    { w:'LLM', cat:'AI & GenAI', mean:'Large Language Model (jaise Gemini, GPT) jo text, code aur logic samajhta hai.', why:'SQL/Python helper, summarization aur AI assistants banane ke liye.', analogy:'Smart assistant jisne lakhon kitabein padhi hon.', ex:'Gemini API use karke Kalyugi AI tutor banana.' },
+    { w:'RAG', cat:'AI & GenAI', mean:'Retrieval-Augmented Generation — AI ko apni company PDFs dekh kar jawab dilwana.', why:'Private data par accurate jawab dene aur hallucination rokne ke liye.', analogy:'Open-book exam!', ex:'HR Policy PDF se cited Q&A chatbot banana.' },
+    { w:'Hallucination', cat:'AI & GenAI', mean:'Jab AI full confidence se galat number ya jhoota fact bana de.', why:'Isliye hamesha numbers Python/SQL/Excel se verify karna zaroori hai!', analogy:'Dost ka bina jaane confidence se galat rasta batana.', ex:'Let AI write CODE, let Python/SQL compute NUMBER.' },
+    { w:'AI Agent', cat:'AI & GenAI', mean:'LLM + Tools + Memory + Feedback Loop jo khud plan karke task poora kare.', why:'Sirf jawab dene ke bajay CSV clean, SQL run aur chart khud banata hai.', analogy:'Smart junior analyst jo kaam complete karke report laata hai.', ex:'Kalyugi → Live Data Analytics AI Agent.' },
+    { w:'Regression', cat:'AI & GenAI', mean:'Purane data se exact number (price, sales ₹) predict karna.', why:'Forecasting aur demand planning ke liye.', analogy:'Area dekh kar flat ki keemat batana.', ex:'Agle mahine ki Diwali sales ₹ forecast.' },
+    { w:'Classification', cat:'AI & GenAI', mean:'Data ko label/category mein baantna (Yes/No, Fraud/Safe, Churn/Stay).', why:'Risk detection aur customer retention ke liye.', analogy:'Email ko automatically Inbox ya Spam mein daalna.', ex:'FinTel Telecom Churn prediction.' },
+    { w:'Clustering', cat:'AI & GenAI', mean:'Bina label ke similar customers ke groups (segments) banana.', why:'Targeted marketing aur VIP offers design karne ke liye.', analogy:'Party mein logon ka apni pasand se groups banana.', ex:'VIP buyers vs Discount hunters (K-Means).' },
+    { w:'Churn Rate', cat:'Stats & Viz', mean:'Kitne % customers ne aapki service chhod di.', why:'Business ka sabse critical retention KPI!', analogy:'Gym mein kitne log agle mahine renew nahi karate.', ex:'Churn % = (Lost ÷ Total Start) × 100.' }
+  ];
+
+  const GLOSSARY_MAP = {};
+  GLOSSARY.forEach(g => { GLOSSARY_MAP[g.w.toLowerCase()] = g; });
+  const GLOSSARY_SORTED = [...GLOSSARY].sort((a,b) => b.w.length - a.w.length);
+  const GLOSSARY_RE = new RegExp(`\\b(${GLOSSARY_SORTED.map(g => g.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')})\\b`, 'gi');
+
+  function linkifyGlossary(text){
+    let html = esc(text);
+    const slots = [];
+    const stash = (open, close, inner) => {
+      const idx = slots.push({ open, close }) - 1;
+      return `\u0001O${idx}\u0002${inner}\u0001C${idx}\u0002`;
+    };
+    html = html
+      .replace(/\*\*([^*]+)\*\*/g, (_, inner) => stash('<strong>', '</strong>', inner))
+      .replace(/`([^`]+)`/g, (_, inner) => stash('<code style="background:rgba(15,23,42,0.12);padding:1px 4px;border-radius:4px;font-family:ui-monospace,monospace;font-size:0.92em;">', '</code>', inner))
+      .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g, (_, pre, inner) => pre + stash('<em>', '</em>', inner));
+    html = html.replace(GLOSSARY_RE, (match) => {
+      const entry = GLOSSARY_MAP[match.toLowerCase()];
+      const key = entry ? entry.w : match;
+      return `<span class="gword" role="button" tabindex="0" data-word="${esc(key)}">${match}</span>`;
+    });
+    return html
+      .replace(/\u0001O(\d+)\u0002/g, (_, i) => slots[Number(i)].open)
+      .replace(/\u0001C(\d+)\u0002/g, (_, i) => slots[Number(i)].close);
+  }
+
+  function openGlossaryModal(word){
+    const g = GLOSSARY_MAP[String(word||'').toLowerCase()];
+    if(!g) return;
+    openModal(`
+      <div class="modal-head">
+        <span class="pill pill-ig">📖 ${esc(g.cat)}</span>
+        <button type="button" class="close-x">✕</button>
+      </div>
+      <h2 style="font-size:21px;font-weight:900;color:#fde047;margin-bottom:8px;">${esc(g.w)}</h2>
+      <div class="guide-item" style="border-color:rgba(34,211,238,0.4);"><strong>💡 Simple Meaning (Kya Hai?):</strong><br>${esc(g.mean)}</div>
+      <div class="guide-item" style="border-color:rgba(236,72,153,0.4);"><strong>🎯 Kyu Use Karte Hain? (Real Kaam):</strong><br>${esc(g.why)}</div>
+      <div class="guide-item" style="border-color:rgba(250,204,21,0.38);"><strong>🧠 Desi Analogy:</strong><br>${esc(g.analogy)}</div>
+      <div class="nb-code" style="margin-top:9px;">${esc(g.ex)}</div>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button type="button" id="openFullDictBtn" class="btn btn-ig btn-sm" style="flex:1;">📚 Full Dictionary (${GLOSSARY.length})</button>
+        <button type="button" class="btn btn-ghost btn-sm close-x" style="width:auto;height:auto;border-radius:10px;">Got It!</button>
+      </div>
+    `);
+    const btn = document.getElementById('openFullDictBtn');
+    if(btn) btn.addEventListener('click', () => {
+      closeModal();
+      session.sheetsView = 'dictionary';
+      switchTab('sheets');
+    });
+  }
+
+  // Global tap/click listener for ANY highlighted glossary word across the entire app
+  document.addEventListener('click', (ev) => {
+    const gw = ev.target && ev.target.closest ? ev.target.closest('.gword') : null;
+    if(!gw) return;
+    ev.stopPropagation();
+    openGlossaryModal(gw.dataset.word || gw.textContent);
+  });
+
+  // ---------------- LAPTOP FUNCTION KEYS (F1–F12) & ESSENTIAL SHORTCUTS ----------------
+  const FUNCTION_KEYS = [
+    { key:'F1',  star:false, col:'linear-gradient(135deg,#0ea5e9,#2563eb)', label:'Help', win:'Kisi bhi app ya Windows ki Help window kholta hai.', pro:'Excel mein formula help guide khulta hai — Ctrl+F1 se ribbon hide/show!' },
+    { key:'F2',  star:true,  col:'linear-gradient(135deg,#10b981,#0d9488)', label:'Rename / Edit', win:'Selected file ya folder ka naam turant badalne (Rename) ke liye.', pro:'Excel mein kisi cell ke formula ko bina mouse double-click kiye edit karo!' },
+    { key:'F3',  star:false, col:'linear-gradient(135deg,#8b5cf6,#6366f1)', label:'Find / Search', win:'File Explorer ya browser mein Search box activate karta hai.', pro:'Chrome mein agle match par jump karne ke liye F3 (Shift+F3 pichla).' },
+    { key:'F4',  star:true,  col:'linear-gradient(135deg,#e11d48,#f97316)', label:'Lock $ / Close', win:'Alt + F4 dabane se active app ya window band ho jati hai (Shut down dialog bhi).', pro:'EXCEL SUPERPOWER: Formula mein E1 par cursor rakhkar F4 dabao → $E$1 LOCK!' },
+    { key:'F5',  star:true,  col:'linear-gradient(135deg,#06b6d4,#3b82f6)', label:'Refresh / Run', win:'Browser page ya folder view ko refresh (reload) karta hai.', pro:'Excel mein Go To box, PowerPoint mein Slideshow start, SQL/Python IDE mein Run!' },
+    { key:'F6',  star:false, col:'linear-gradient(135deg,#f59e0b,#ea580c)', label:'Address Bar', win:'Cursor seedha browser URL bar ya File Explorer path par jump karta hai.', pro:'Excel split panes aur browser tabs/bar ke beech keyboard se switch karo.' },
+    { key:'F7',  star:false, col:'linear-gradient(135deg,#14b8a6,#0891b2)', label:'Spell Check', win:'Word, Excel aur Outlook mein spelling check start karta hai.', pro:'Manager ko email/report bhejne se pehle 1 second mein typo pakdo!' },
+    { key:'F8',  star:false, col:'linear-gradient(135deg,#eab308,#f97316)', label:'Extend Select', win:'Windows boot/recovery menus aur text selection mode.', pro:'Excel mein Extend Selection ON — arrow keys dabao aur bada range bina mouse select!' },
+    { key:'F9',  star:false, col:'linear-gradient(135deg,#3b82f6,#7c3aed)', label:'Recalculate', win:'Selected code/script run ya mail Send/Receive.', pro:'Excel mein saare sheets recalculate karta hai; formula bar ka part select karke F9 = live preview!' },
+    { key:'F10', star:false, col:'linear-gradient(135deg,#a855f7,#ec4899)', label:'Menu KeyTips', win:'Active app ka upar wala Menu Bar keyboard se chalane ke liye.', pro:'Shift + F10 = Mouse ka Right-Click menu bina mouse chhue!' },
+    { key:'F11', star:false, col:'linear-gradient(135deg,#ec4899,#f43f5e)', label:'Full Screen', win:'Browser ya Explorer ko full-screen focus mode mein le jata hai.', pro:'Excel mein data select karke F11 dabao → 1 second mein naya Chart Sheet ready!' },
+    { key:'F12', star:true,  col:'linear-gradient(135deg,#059669,#facc15)', label:'Save As / Dev', win:'Word/Excel mein "Save As" dialog box turant kholta hai (backup version save!).', pro:'Chrome/Edge mein DevTools (Console, Network, Mobile 390px view) kholta hai!' }
+  ];
+
+  const LAPTOP_SHORTCUTS = [
+    { cat:'Basic Ctrl', keys:['Ctrl','C'], desc:'Copy — selected text ya file ki copy banana' },
+    { cat:'Basic Ctrl', keys:['Ctrl','X'], desc:'Cut — file/text ko utha kar kahin aur move karna' },
+    { cat:'Basic Ctrl', keys:['Ctrl','V'], desc:'Paste — copy/cut ki hui cheez rakhna' },
+    { cat:'Basic Ctrl', keys:['Ctrl','Z'], desc:'Undo — galti se hui pichli action wapas theek karna' },
+    { cat:'Basic Ctrl', keys:['Ctrl','Y'], desc:'Redo — Undo ki hui cheez wapas laana' },
+    { cat:'Basic Ctrl', keys:['Ctrl','S'], desc:'Save — har 5 minute mein apna kaam save rakho!' },
+    { cat:'Basic Ctrl', keys:['Ctrl','A'], desc:'Select All — poora text ya saari files ek saath chuno' },
+    { cat:'Basic Ctrl', keys:['Ctrl','F'], desc:'Find — lambi sheet/PDF/page mein koi word turant dhoondho' },
+    { cat:'Basic Ctrl', keys:['Ctrl','P'], desc:'Print / Save PDF — page ya sheet ko PDF banao' },
+    { cat:'Windows', keys:['Win','E'], desc:'File Explorer turant kholne ke liye' },
+    { cat:'Windows', keys:['Win','D'], desc:'Show Desktop — saari open windows ek click mein minimize' },
+    { cat:'Windows', keys:['Win','V'], desc:'Clipboard History — pichle 20 copy kiye hue text dekho' },
+    { cat:'Windows', keys:['Win','Shift','S'], desc:'Snipping Tool — screen ke kisi bhi hisse ka clean screenshot' },
+    { cat:'Windows', keys:['Win','L'], desc:'Lock Laptop — seat se uthne par screen turant lock karo' },
+    { cat:'Windows', keys:['Alt','Tab'], desc:'Fast Switch — Excel, Chrome aur MySQL mein 1 sec switch' },
+    { cat:'Windows', keys:['Alt','F4'], desc:'Active app/window band karo (Desktop par Shutdown menu)' },
+    { cat:'Windows', keys:['Ctrl','Shift','Esc'], desc:'Task Manager — hang/stuck app ko turant End Task karo' },
+    { cat:'Windows', keys:['Ctrl','Shift','N'], desc:'Naya Folder 1 second mein banao (File Explorer)' },
+    { cat:'Browser', keys:['Ctrl','T'], desc:'New Tab kholna' },
+    { cat:'Browser', keys:['Ctrl','W'], desc:'Current Tab band karna' },
+    { cat:'Browser', keys:['Ctrl','Shift','T'], desc:'Galti se band hua tab turant wapas kholna!' },
+    { cat:'Browser', keys:['Ctrl','Shift','R'], desc:'Hard Refresh — purani cache hata kar fresh app load karo' },
+    { cat:'Excel Pro', keys:['Ctrl','Shift','L'], desc:'Instant Filter ON/OFF kisi bhi Excel table par' },
+    { cat:'Excel Pro', keys:['Ctrl','T'], desc:'Raw range ko Official Dynamic Excel Table banana' },
+    { cat:'Excel Pro', keys:['Ctrl','E'], desc:'Flash Fill — Excel pattern samajh kar names/data auto-split!' },
+    { cat:'Excel Pro', keys:['Alt','N','V'], desc:'Instant PivotTable wizard kholna' },
+    { cat:'Excel Pro', keys:['Ctrl','Shift','↓'], desc:'Neeche aakhiri row tak poora column 1 sec mein select!' },
+    { cat:'Excel Pro', keys:['Alt','='], desc:'AutoSum (=SUM) lagane ka 1-second magic shortcut' }
+  ];
 
   let toastTimer = null;
   function showToast(msg){
@@ -1046,6 +1328,14 @@ body:not(.motion-on) .ufo-scene .ufo-couple{opacity:1!important;animation:none!i
   document.getElementById('calmResetBtn').addEventListener('click', openCalmResetModal);
   document.getElementById('syncNowBtn').addEventListener('click', openSyncModal);
   document.getElementById('winJarQuickBtn').addEventListener('click', openWinJarModal);
+  document.getElementById('dictQuickBtn').addEventListener('click', () => {
+    session.sheetsView = 'dictionary';
+    switchTab('sheets');
+  });
+  document.getElementById('keysQuickBtn').addEventListener('click', () => {
+    session.sheetsView = 'keys';
+    switchTab('sheets');
+  });
   document.getElementById('guideQuickBtn').addEventListener('click', () => {
     switchTab('vault');
     setTimeout(() => {
@@ -1110,8 +1400,8 @@ body:not(.motion-on) .ufo-scene .ufo-couple{opacity:1!important;animation:none!i
     const lm = state.langMode;
 
     const langBlocks =
-      (lm === 'mix' || lm === 'hinglish' ? `<div class="nb-box hing"><strong>💡 Simple Hinglish + Analogy:</strong><br>${esc(t.hinglish)}</div>` : '') +
-      (lm === 'mix' || lm === 'english'  ? `<div class="nb-box eng"><strong>🎯 Interview-Ready English:</strong><br>${esc(t.english)}</div>` : '');
+      (lm === 'mix' || lm === 'hinglish' ? `<div class="nb-box hing"><strong>💡 Simple Hinglish + Analogy:</strong><br>${linkifyGlossary(t.hinglish)}</div>` : '') +
+      (lm === 'mix' || lm === 'english'  ? `<div class="nb-box eng"><strong>🎯 Interview-Ready English:</strong><br>${linkifyGlossary(t.english)}</div>` : '');
 
     const ioHtml = (t.ioTable && t.ioTable.length)
       ? `<div class="tbl-wrap"><table><thead><tr>${t.ioTable[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.ioTable.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
@@ -1120,9 +1410,9 @@ body:not(.motion-on) .ufo-scene .ufo-couple{opacity:1!important;animation:none!i
     const visualSlideContent = t.svg
       ? `<div class="svg-zoom-trigger" data-tid="${t.id}" style="cursor:pointer;">${t.svg}<div style="text-align:center;font-size:11px;color:#0284c7;font-weight:700;margin-top:4px;">🔍 Tap diagram to zoom full-screen</div></div>`
       : `<div class="nb-box"><strong>🗺️ Spiral-Notebook Quick Mindmap:</strong><ul style="padding-left:18px;margin-top:6px;">
-          <li><strong>Goal:</strong> ${esc(t.indianCase)}</li>
+          <li><strong>Goal:</strong> ${linkifyGlossary(t.indianCase)}</li>
           <li style="margin-top:4px;"><strong>Core Idea:</strong> ${esc(t.hinglish.slice(0,145))}...</li>
-          <li style="margin-top:4px;"><strong>Micro-Win:</strong> ${esc(t.microWin)}</li>
+          <li style="margin-top:4px;"><strong>Micro-Win:</strong> ${linkifyGlossary(t.microWin)}</li>
          </ul></div>`;
 
     return `
@@ -1143,9 +1433,12 @@ body:not(.motion-on) .ufo-scene .ufo-couple{opacity:1!important;animation:none!i
           <!-- Slide 1: Concept -->
           <div class="nb-slide">
             <div class="nb-spiral">${'<div class="nb-hole"></div>'.repeat(7)}</div>
-            <span class="nb-slide-tag">1/4 • Concept Handbook</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+              <span class="nb-slide-tag" style="margin-bottom:0;">1/4 • Concept Handbook</span>
+              <span style="font-size:10px;font-weight:800;color:#be185d;">👆 Dotted word = Meaning</span>
+            </div>
             ${langBlocks}
-            <div class="nb-box case"><strong>🇮🇳 Indian Business Example:</strong> ${esc(t.indianCase)}</div>
+            <div class="nb-box case"><strong>🇮🇳 Indian Business Example:</strong> ${linkifyGlossary(t.indianCase)}</div>
           </div>
 
           <!-- Slide 2: Visual Diagram -->
@@ -1167,10 +1460,10 @@ body:not(.motion-on) .ufo-scene .ufo-couple{opacity:1!important;animation:none!i
           <div class="nb-slide">
             <div class="nb-spiral">${'<div class="nb-hole"></div>'.repeat(7)}</div>
             <span class="nb-slide-tag">4/4 • Micro-Win &amp; Viva Ready</span>
-            <div class="nb-box hing"><strong>✨ 3-Min Micro-Win Action:</strong><br>${esc(t.microWin)}</div>
+            <div class="nb-box hing"><strong>✨ 3-Min Micro-Win Action:</strong><br>${linkifyGlossary(t.microWin)}</div>
             <details class="nb-box eng" style="cursor:pointer;">
               <summary style="font-weight:800;color:#1d4ed8;">🎤 Tap to Reveal Interview Viva Answer</summary>
-              <div style="margin-top:6px;">${esc(t.interviewQ)}</div>
+              <div style="margin-top:6px;">${linkifyGlossary(t.interviewQ)}</div>
             </details>
             ${note ? `<div class="nb-box case"><strong>📝 Your Note:</strong> ${esc(note)}</div>` : ''}
           </div>
@@ -1208,7 +1501,7 @@ body:not(.motion-on) .ufo-scene .ufo-couple{opacity:1!important;animation:none!i
       // Instagram-style double-tap to mark practiced ❤️
       let lastTap = 0;
       track.addEventListener('touchend', (ev) => {
-        if(ev.target.closest('details, summary, .svg-zoom-trigger, button')) return;
+        if(ev.target.closest('details, summary, .svg-zoom-trigger, button, .gword')) return;
         const now = Date.now();
         if(now - lastTap < 280 && now - lastTap > 40){
           const likeBtn = post.querySelector('.act-like');
@@ -1393,23 +1686,25 @@ body:not(.motion-on) .ufo-scene .ufo-couple{opacity:1!important;animation:none!i
     wireCarouselEvents(main);
   }
 
-  // ==================== TAB 2: SHEETS (ALL 7 MODULES + SITUATION SEARCH + PRINT) ====================
+  // ==================== TAB 2: SHEETS (CAROUSELS + WORD DICTIONARY + LAPTOP KEYS + SITUATIONS) ====================
   function renderSheets(main){
     const mod = getModules().find(m => m.id === state.activeModule) || getModules()[0];
     main.innerHTML = `
       <div class="card" style="padding:12px;">
         ${renderStoryRingsHtml(state.activeModule)}
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center;justify-content:space-between;">
-          <div class="chip-row" style="padding:0;">
-            <button type="button" class="chip ${session.sheetsView==='cards'?'on':''}" data-sv="cards">📚 Visual Carousels</button>
-            <button type="button" class="chip ${session.sheetsView==='situations'?'on':''}" data-sv="situations">🛠️ Any Situation → Fix (${getAllSituations().length})</button>
-          </div>
-          <div class="chip-row" style="padding:0;">
+        <div class="chip-row" style="margin-top:10px;padding-bottom:2px;">
+          <button type="button" class="chip ${session.sheetsView==='cards'?'on':''}" data-sv="cards">📚 Visual Carousels</button>
+          <button type="button" class="chip ${session.sheetsView==='dictionary'?'on':''}" data-sv="dictionary">📖 Word Dictionary (${GLOSSARY.length})</button>
+          <button type="button" class="chip ${session.sheetsView==='keys'?'on':''}" data-sv="keys">⌨️ Laptop &amp; Keys (F1–F12)</button>
+          <button type="button" class="chip ${session.sheetsView==='situations'?'on':''}" data-sv="situations">🛠️ Situation → Fix (${getAllSituations().length})</button>
+        </div>
+        ${session.sheetsView==='cards' ? `
+          <div class="chip-row" style="margin-top:8px;padding:0;">
             <button type="button" class="chip ${state.langMode==='mix'?'on':''}" data-lm="mix">Mix</button>
             <button type="button" class="chip ${state.langMode==='hinglish'?'on':''}" data-lm="hinglish">Hinglish</button>
             <button type="button" class="chip ${state.langMode==='english'?'on':''}" data-lm="english">English</button>
           </div>
-        </div>
+        ` : ''}
       </div>
       <div id="sheetsBody" style="display:flex;flex-direction:column;gap:14px;"></div>
     `;
@@ -1438,6 +1733,133 @@ body:not(.motion-on) .ufo-scene .ufo-couple{opacity:1!important;animation:none!i
       `;
       document.getElementById('printModBtn').addEventListener('click', () => window.print());
       wireCarouselEvents(body);
+    } else if(session.sheetsView === 'dictionary'){
+      const cats = ['All', 'Laptop Basics', 'Data Basics', 'Excel', 'SQL', 'Power BI', 'Python', 'Stats & Viz', 'AI & GenAI', 'Tech'];
+      let activeCat = 'All';
+      body.innerHTML = `
+        <div class="card" style="border-color:rgba(236,72,153,0.45);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2 style="font-size:17px;">📖 Word Dictionary (${GLOSSARY.length} Words)</h2>
+            <span class="pill pill-ig">Basic → Advance</span>
+          </div>
+          <p style="font-size:12.5px;color:#e4e4e7;margin-top:4px;line-height:1.45;">
+            Kisi bhi word ka <strong>meaning</strong>, <strong>kyu use hota hai</strong>, <strong>desi analogy</strong> aur <strong>example</strong> dekhein. Course cards mein dotted words par tap karke bhi turant khul jayega!
+          </p>
+          <input id="dictSearchInp" class="input" placeholder="Search word (e.g. JOIN, ZIP, RAM, DAX, Median, RAG)..." style="margin-top:10px;">
+          <div id="dictCats" class="chip-row" style="margin-top:9px;">
+            ${cats.map(c => `<button type="button" class="chip ${c==='All'?'on':''}" data-dc="${esc(c)}">${esc(c)}</button>`).join('')}
+          </div>
+          <div id="dictResults" style="margin-top:10px;display:flex;flex-direction:column;gap:9px;"></div>
+        </div>
+      `;
+      const resBox = document.getElementById('dictResults');
+      const sInp = document.getElementById('dictSearchInp');
+      function drawDict(){
+        const f = (sInp.value || '').trim().toLowerCase();
+        const hits = GLOSSARY.filter(g => {
+          const catOk = activeCat === 'All' || g.cat === activeCat;
+          const qOk = !f || g.w.toLowerCase().includes(f) || g.mean.toLowerCase().includes(f) || g.why.toLowerCase().includes(f) || g.analogy.toLowerCase().includes(f) || g.cat.toLowerCase().includes(f);
+          return catOk && qOk;
+        });
+        resBox.innerHTML = hits.map(g => `
+          <div class="dict-card" data-open-word="${esc(g.w)}" style="cursor:pointer;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div class="dict-term">${esc(g.w)}</div>
+              <span class="pill pill-ig">${esc(g.cat)}</span>
+            </div>
+            <div style="font-size:12.5px;color:#f4f4f5;margin-top:5px;"><strong>Meaning:</strong> ${esc(g.mean)}</div>
+            <div style="font-size:12px;color:#67e8f9;margin-top:4px;"><strong>🎯 Kyu use hota hai:</strong> ${esc(g.why)}</div>
+            <div style="font-size:11.5px;color:#fde68a;margin-top:3px;"><strong>🧠 Analogy:</strong> ${esc(g.analogy)}</div>
+            <div class="nb-code" style="margin-top:6px;padding:7px 9px;font-size:11px;">${esc(g.ex)}</div>
+          </div>
+        `).join('') || '<div style="color:var(--muted);font-size:13px;">Koi exact match nahi mila — doosra word search karein ya Kalyugi tab mein pooch lein!</div>';
+        resBox.querySelectorAll('[data-open-word]').forEach(el => el.addEventListener('click', () => openGlossaryModal(el.dataset.openWord)));
+      }
+      body.querySelectorAll('[data-dc]').forEach(b => b.addEventListener('click', () => {
+        activeCat = b.dataset.dc;
+        body.querySelectorAll('[data-dc]').forEach(x => x.classList.toggle('on', x === b));
+        drawDict();
+      }));
+      sInp.addEventListener('input', drawDict);
+      drawDict();
+    } else if(session.sheetsView === 'keys'){
+      const scCats = ['All', 'Basic Ctrl', 'Windows', 'Browser', 'Excel Pro'];
+      let activeScCat = 'All';
+      body.innerHTML = `
+        <div class="card" style="border-color:rgba(56,189,248,0.45);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2 style="font-size:17px;">⌨️ Basic Laptop &amp; Function Keys (F1–F12)</h2>
+            <span class="pill pill-gold">Step 0 • Zero se Pro</span>
+          </div>
+          <p style="font-size:12.5px;color:#e4e4e7;margin-top:4px;line-height:1.45;">
+            Laptop ke kisi bhi <strong>F1–F12</strong> key par tap karein — uska Windows use aur Excel/Browser pro superpower turant dikhega! <em>(Volume/brightness badle to <strong>Fn + F-key</strong> dabao.)</em>
+          </p>
+          <div class="fkey-grid">
+            ${FUNCTION_KEYS.map(fk => `
+              <button type="button" class="fkey-card ${fk.star?'star':''}" data-fk="${fk.key}">
+                <span class="fkey-cap" style="background:${fk.col};">${fk.key}${fk.star?' ⭐':''}</span>
+                <div class="fkey-lbl">${esc(fk.label)}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card" style="border-color:rgba(16,185,129,0.42);">
+          <h3 style="font-size:15.5px;">💻 Zero-Level Laptop Essentials (Roz Ka Kaam)</h3>
+          <div class="guide-item"><strong>1. 🖥️ Desktop &amp; Taskbar:</strong> Main screen Desktop hai; neeche apps patti Taskbar hai. Important apps Taskbar par <em>Right-Click → Pin</em> karein.</div>
+          <div class="guide-item"><strong>2. 📁 Golden 3 Folders:</strong> <code>Data_Analytics/01_Raw</code> (original safe copy), <code>02_Cleaned</code> (work files), <code>03_Output</code> (dashboards/PDF).</div>
+          <div class="guide-item"><strong>3. 🗜️ ZIP Files:</strong> Seedha ZIP ke andar file edit mat karo — <em>Right-Click → Extract All</em> karke normal folder banao!</div>
+          <div class="guide-item"><strong>4. 📄 File Extensions:</strong> <code>.csv</code> (universal table), <code>.xlsx</code> (Excel), <code>.pbix</code> (Power BI), <code>.sql</code> (MySQL), <code>.py</code> (Python).</div>
+          <div class="guide-item"><strong>5. 🚑 Laptop Hang Fix:</strong> <code>Ctrl + Shift + Esc</code> dabakar <strong>Task Manager</strong> kholo → atka hua app select karo → <strong>End Task</strong>!</div>
+        </div>
+
+        <div class="card" style="border-color:rgba(225,48,108,0.42);">
+          <h3 style="font-size:15.5px;">⚡ Must-Know Keyboard Shortcuts (${LAPTOP_SHORTCUTS.length})</h3>
+          <input id="scSearchInp" class="input" placeholder="Search shortcut (copy, undo, screenshot, filter, pivot)..." style="margin-top:8px;">
+          <div class="chip-row" style="margin-top:8px;">
+            ${scCats.map(c => `<button type="button" class="chip ${c==='All'?'on':''}" data-scc="${esc(c)}">${esc(c)}</button>`).join('')}
+          </div>
+          <div id="scList" style="margin-top:6px;"></div>
+        </div>
+      `;
+      body.querySelectorAll('[data-fk]').forEach(btn => btn.addEventListener('click', () => {
+        const fk = FUNCTION_KEYS.find(x => x.key === btn.dataset.fk);
+        if(!fk) return;
+        openModal(`
+          <div class="modal-head">
+            <span class="fkey-cap" style="background:${fk.col};margin:0;font-size:15px;">${fk.key}${fk.star?' ⭐ Must-Know':''}</span>
+            <button type="button" class="close-x">✕</button>
+          </div>
+          <h2 style="font-size:19px;font-weight:900;color:#fde047;">${fk.key} — ${esc(fk.label)}</h2>
+          <div class="guide-item" style="border-color:rgba(56,189,248,0.4);"><strong>💻 Normal Windows Use:</strong><br>${esc(fk.win)}</div>
+          <div class="guide-item" style="border-color:rgba(236,72,153,0.45);"><strong>🚀 Excel / Browser / Pro Use:</strong><br>${esc(fk.pro)}</div>
+          <div class="guide-item" style="font-size:11.5px;color:#fde68a;">💡 <strong>Tip:</strong> Agar laptop par brightness/volume trigger ho, to <strong>Fn + ${fk.key}</strong> dabao!</div>
+          <button type="button" class="btn btn-ig btn-sm close-x" style="width:100%;height:auto;border-radius:10px;margin-top:12px;">Got It! ⌨️</button>
+        `);
+      }));
+      const scBox = document.getElementById('scList');
+      const scInp = document.getElementById('scSearchInp');
+      function drawSc(){
+        const f = (scInp.value || '').trim().toLowerCase();
+        const hits = LAPTOP_SHORTCUTS.filter(s => {
+          const catOk = activeScCat === 'All' || s.cat === activeScCat;
+          const qOk = !f || s.desc.toLowerCase().includes(f) || s.keys.join(' ').toLowerCase().includes(f) || s.cat.toLowerCase().includes(f);
+          return catOk && qOk;
+        });
+        scBox.innerHTML = hits.map(s => `
+          <div class="sc-row">
+            <div class="sc-desc"><div class="sc-cat">${esc(s.cat)}</div>${esc(s.desc)}</div>
+            <div class="kbd-wrap">${s.keys.map(k => `<span class="kbd">${esc(k)}</span>`).join('<span style="color:#a1a1aa;font-weight:800;">+</span>')}</div>
+          </div>
+        `).join('') || '<div style="color:var(--muted);font-size:13px;padding:8px 0;">No shortcut matched.</div>';
+      }
+      body.querySelectorAll('[data-scc]').forEach(b => b.addEventListener('click', () => {
+        activeScCat = b.dataset.scc;
+        body.querySelectorAll('[data-scc]').forEach(x => x.classList.toggle('on', x === b));
+        drawSc();
+      }));
+      scInp.addEventListener('input', drawSc);
+      drawSc();
     } else {
       body.innerHTML = `
         <div class="card">
@@ -1456,8 +1878,8 @@ body:not(.motion-on) .ufo-scene .ufo-couple{opacity:1!important;animation:none!i
           <div style="padding:12px;border-radius:14px;background:#18181b;border:1px solid #27272a;">
             <span class="pill">${x.mod.icon} ${esc(x.mod.short)}</span>
             <div style="font-weight:800;font-size:14px;margin-top:6px;color:#fde047;">${esc(x.sit.situation)}</div>
-            <div style="font-size:12.5px;color:#d4d4d8;margin-top:5px;"><strong>Why:</strong> ${esc(x.sit.why)}</div>
-            <div style="font-size:12.5px;color:#5eead4;margin-top:4px;"><strong>Fix:</strong> ${esc(x.sit.fix)}</div>
+            <div style="font-size:12.5px;color:#d4d4d8;margin-top:5px;"><strong>Why:</strong> ${linkifyGlossary(x.sit.why)}</div>
+            <div style="font-size:12.5px;color:#5eead4;margin-top:4px;"><strong>Fix:</strong> ${linkifyGlossary(x.sit.fix)}</div>
             <div class="nb-code" style="margin-top:7px;">${esc(x.sit.code)}</div>
           </div>
         `).join('') || '<div style="color:var(--muted);font-size:13px;">No exact match — Kalyugi tab mein pooch lein!</div>';
@@ -2275,7 +2697,9 @@ body:not(.motion-on) .ufo-scene .ufo-couple{opacity:1!important;animation:none!i
         </details>
 
         <details class="guide-acc" open>
-          <summary>🗺️ 2. Kya, Kaise &amp; Kahan Se Seekhna Hai? (7-Step Order)</summary>
+          <summary>🗺️ 2. Kya, Kaise &amp; Kahan Se Seekhna Hai? (Zero → Pro Order)</summary>
+          <div class="road-step"><div><strong>Step 0: ⌨️ Laptop &amp; Keys</strong> <span style="color:var(--muted);">(Days 1–7) — Desktop, ZIP, F1–F12, Ctrl Shortcuts</span></div><button type="button" class="btn btn-ghost btn-xs g-jump" data-tab="sheets" data-sv="keys">Keys →</button></div>
+          <div class="road-step"><div><strong>Helper: 📖 Word Dictionary</strong> <span style="color:var(--muted);">— ${GLOSSARY.length} Words (Meaning + Kyu Use Hota Hai)</span></div><button type="button" class="btn btn-ghost btn-xs g-jump" data-tab="sheets" data-sv="dictionary">Dict →</button></div>
           <div class="road-step"><div><strong>Step 1: 📊 Excel</strong> <span style="color:var(--muted);">(Days 8–21) — $, SUMIFS, XLOOKUP, Pivot</span></div><button type="button" class="btn btn-ghost btn-xs g-jump" data-mod="excel" data-tab="sheets">Open →</button></div>
           <div class="road-step"><div><strong>Step 2: 🗄️ SQL (MySQL)</strong> <span style="color:var(--muted);">(Days 22–35) — Order, JOIN, CTE, Window</span></div><button type="button" class="btn btn-ghost btn-xs g-jump" data-mod="sql" data-tab="labs" data-lab="sql">Lab →</button></div>
           <div class="road-step"><div><strong>Step 3: 📈 Power BI &amp; DAX</strong> <span style="color:var(--muted);">(Days 36–47) — Power Query, Star Schema, DAX</span></div><button type="button" class="btn btn-ghost btn-xs g-jump" data-mod="powerbi" data-tab="labs" data-lab="powerbi">Lab →</button></div>
@@ -2347,7 +2771,7 @@ body:not(.motion-on) .ufo-scene .ufo-couple{opacity:1!important;animation:none!i
       if(btn.dataset.mod){ state.activeModule = btn.dataset.mod; saveState(); }
       if(btn.dataset.lab) session.labsMode = btn.dataset.lab;
       if(btn.dataset.kal) session.kalMode = btn.dataset.kal;
-      if(btn.dataset.tab === 'sheets') session.sheetsView = 'cards';
+      if(btn.dataset.tab === 'sheets') session.sheetsView = btn.dataset.sv || 'cards';
       switchTab(btn.dataset.tab || 'sheets');
     }));
 

@@ -1,15 +1,95 @@
-// DATA ANALYTICS UNIVERSE v8 — Deduplicated & Cross-Verified Course Module: Module 7: Everyday Tech Fluency (Shortcuts, APIs & Internet)
+// DATA ANALYTICS UNIVERSE v9 — Deduplicated & Cross-Verified Course Module: Module 7: Everyday Tech Fluency (Laptop, Keys, Shortcuts, APIs & Internet)
 // Synthesized from 234 study screenshots (0 duplicates, Dual-Language + SVGs)
 window.CELESTIA_COURSES = window.CELESTIA_COURSES || {};
 window.CELESTIA_COURSES["tech_basics"] = {
   "id": "tech_basics",
-  "title": "Module 7: Everyday Tech Fluency (Shortcuts, APIs & Internet)",
+  "title": "Module 7: Laptop Basics, Function Keys, Shortcuts, APIs & Internet",
   "short": "Tech Basics",
   "icon": "⚡",
   "accent": "#38bdf8",
-  "phaseDays": "Daily Superpowers",
-  "calmNote": "Ye woh practical cheezein hain jo har modern office aur tech job mein roz kaam aati hain — keyboard shortcuts aapki speed 2x karte hain aur APIs/Internet samajhne se aapko kabhi tech meetings mein awkward feel nahi hoga!",
+  "phaseDays": "Step 0 • Zero se Pro",
+  "calmNote": "Bilkul zero se start kar rahe ho? Koi baat nahi! Laptop, Desktop, Folder, ZIP, F1–F12 Function Keys aur shortcuts seekh kar aapko 2 din mein hi poora digital confidence aa jayega!",
   "topics": [
+    {
+      "id": "tb_laptop_basics",
+      "title": "Laptop Basics: Desktop, Folders, ZIP, Extensions & Task Manager",
+      "level": "Absolute Zero",
+      "timeMins": 10,
+      "hinglish": "Laptop on hone ke baad jo pehli screen dikhti hai woh **Desktop** hai. Neeche wali patti **Taskbar** hai (apps switch karne ke liye). Saari files **File Explorer** (`Win + E`) mein rehti hain — hamesha 3 saaf **Folders** banao: `01_Raw`, `02_Cleaned`, `03_Output`. Agar koi **ZIP File** aaye to seedha edit mat karo, pehle *Right-Click → Extract All* karo! Aur agar laptop kabhi hang ho jaye to `Ctrl + Shift + Esc` dabakar **Task Manager** se atka app band kar do.",
+      "english": "Core laptop literacy covers navigating the Desktop, Taskbar, and File Explorer (Win + E), organizing project files in structured folders (Raw/Cleaned/Output), recognizing key data extensions (.csv, .xlsx, .pbix, .sql, .py, .pdf, .zip), extracting ZIP archives before editing, and safely managing frozen apps with Task Manager (Ctrl + Shift + Esc).",
+      "indianCase": "Swiggy city manager ko roz 10 ZIP files email par aati hain — `DataCourse/01_Raw/` mein Extract karke `sales_2026_03_clean.csv` naming rakhne se 1 ghante ka kaam 10 min mein hota hai!",
+      "syntax": "Golden Folder Setup (Desktop par banao):\n📁 Data_Analytics/\n  ├── 📁 01_Raw/      (Original CSV / Excel backup — mat chhedo!)\n  ├── 📁 02_Cleaned/  (Cleaned files & SQL queries)\n  └── 📁 03_Output/   (Final Dashboards, PDF & Resume)\n\nKey File Extensions:\n.csv (Universal table) | .xlsx (Excel) | .pbix (Power BI) | .sql (SQL) | .py (Python)",
+      "ioTable": [
+        [
+          "Action / Item",
+          "Kaise Karein",
+          "Kyu Zaroori Hai?"
+        ],
+        [
+          "Open File Explorer",
+          "Win + E",
+          "Saare files & folders turant kholo"
+        ],
+        [
+          "Extract ZIP File",
+          "Right-click → Extract All",
+          "Bina unzip kiye changes save nahi hote"
+        ],
+        [
+          "Laptop Hang Fix",
+          "Ctrl + Shift + Esc",
+          "Task Manager se stuck app End Task karo"
+        ],
+        [
+          "Cloud Safe Backup",
+          "Google Drive / GitHub",
+          "Laptop kharab ho to bhi data safe rahe"
+        ]
+      ],
+      "microWin": "Aaj apne laptop par `Data_Analytics` folder bana kar uske andar `01_Raw`, `02_Cleaned`, aur `03_Output` teen folders banayein — pehla pro analyst step done!",
+      "interviewQ": "Q: `.csv` aur `.xlsx` file mein kya difference hai? — Ans: `.csv` plain text comma-separated table hai (chhota size, Excel/SQL/Python sab mein chalti hai, formulas/colors save nahi hote); `.xlsx` Excel workbook hai jisme multiple sheets, formulas, charts aur formatting save hoti hai.",
+      "svg": "<svg viewBox=\"0 0 640 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;border-radius:12px;background:#fdfaf3;border:2px solid #d6cbb8;\">\n  <rect x=\"0\" y=\"0\" width=\"22\" height=\"215\" fill=\"#1e293b\"/>\n  <circle cx=\"11\" cy=\"24\" r=\"5\" fill=\"#f8fafc\"/><circle cx=\"11\" cy=\"64\" r=\"5\" fill=\"#f8fafc\"/><circle cx=\"11\" cy=\"104\" r=\"5\" fill=\"#f8fafc\"/><circle cx=\"11\" cy=\"144\" r=\"5\" fill=\"#f8fafc\"/><circle cx=\"11\" cy=\"184\" r=\"5\" fill=\"#f8fafc\"/>\n  <text x=\"38\" y=\"28\" fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"900\">LAPTOP BASICS &amp; SAFE ANALYST FOLDER MAP</text>\n  <rect x=\"36\" y=\"44\" width=\"178\" height=\"118\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n  <text x=\"48\" y=\"66\" fill=\"#0369a1\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\">📁 01_Raw (Backup)</text>\n  <text x=\"48\" y=\"88\" fill=\"#1e293b\" font-family=\"monospace\" font-size=\"10.5\">• orders_raw.csv</text>\n  <text x=\"48\" y=\"106\" fill=\"#1e293b\" font-family=\"monospace\" font-size=\"10.5\">• Extract ZIP here!</text>\n  <text x=\"48\" y=\"132\" fill=\"#0369a1\" font-family=\"sans-serif\" font-size=\"10\">Original kabhi edit</text>\n  <text x=\"48\" y=\"146\" fill=\"#0369a1\" font-family=\"sans-serif\" font-size=\"10\">mat karna — safe copy!</text>\n  <text x=\"220\" y=\"108\" fill=\"#0284c7\" font-size=\"18\" font-weight=\"bold\">➔</text>\n  <rect x=\"240\" y=\"44\" width=\"178\" height=\"118\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/>\n  <text x=\"252\" y=\"66\" fill=\"#15803d\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\">📁 02_Cleaned (Work)</text>\n  <text x=\"252\" y=\"88\" fill=\"#1e293b\" font-family=\"monospace\" font-size=\"10.5\">• orders_clean.xlsx</text>\n  <text x=\"252\" y=\"106\" fill=\"#1e293b\" font-family=\"monospace\" font-size=\"10.5\">• queries.sql / eda.py</text>\n  <text x=\"252\" y=\"132\" fill=\"#15803d\" font-family=\"sans-serif\" font-size=\"10\">Proper naming rakho:</text>\n  <text x=\"252\" y=\"146\" fill=\"#15803d\" font-family=\"sans-serif\" font-size=\"10\">sales_2026_03_v2.csv</text>\n  <text x=\"424\" y=\"108\" fill=\"#16a34a\" font-size=\"18\" font-weight=\"bold\">➔</text>\n  <rect x=\"444\" y=\"44\" width=\"178\" height=\"118\" rx=\"10\" fill=\"#fce7f3\" stroke=\"#db2777\" stroke-width=\"2\"/>\n  <text x=\"456\" y=\"66\" fill=\"#be185d\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\">📁 03_Output (Share)</text>\n  <text x=\"456\" y=\"88\" fill=\"#1e293b\" font-family=\"monospace\" font-size=\"10.5\">• dashboard.pbix</text>\n  <text x=\"456\" y=\"106\" fill=\"#1e293b\" font-family=\"monospace\" font-size=\"10.5\">• final_report.pdf</text>\n  <text x=\"456\" y=\"132\" fill=\"#be185d\" font-family=\"sans-serif\" font-size=\"10\">Cloud (Google Drive)</text>\n  <text x=\"456\" y=\"146\" fill=\"#be185d\" font-family=\"sans-serif\" font-size=\"10\">par upload = 100% Safe!</text>\n  <rect x=\"36\" y=\"174\" width=\"586\" height=\"28\" rx=\"6\" fill=\"#0f172a\"/>\n  <text x=\"48\" y=\"192\" fill=\"#fde047\" font-family=\"monospace\" font-size=\"10.5\" font-weight=\"bold\">Win + E = File Explorer | Ctrl + Shift + Esc = Task Manager | Win + D = Show Desktop</text>\n</svg>"
+    },
+    {
+      "id": "tb_function_keys",
+      "title": "All Function Keys (F1 to F12) — Complete Keyboard Power Map",
+      "level": "Absolute Zero",
+      "timeMins": 8,
+      "hinglish": "Laptop ki sabse upar wali row (`F1` se `F12`) jaadu ki chhadi hai! Agar brightness/volume change ho raha ho to **`Fn` + F-key** dabao. Sabse zyada kaam aane wali 4 keys: **`F2`** (Rename / Excel cell Edit), **`F4`** (Excel `$` lock / `Alt+F4` close), **`F5`** (Refresh), aur **`F12`** (Save As / Browser DevTools)!",
+      "english": "Function keys (F1–F12) accelerate navigation across Windows, Excel, and browsers: F1 Help, F2 Rename/Edit Cell, F3 Search, F4 Address Bar / Excel Absolute Lock ($) / Alt+F4 Close, F5 Refresh, F6 Jump Focus, F7 Spellcheck, F8 Extend Selection, F9 Recalculate, F10 Menu Ribbon, F11 Fullscreen, F12 Save As / DevTools.",
+      "indianCase": "Excel mein 500 GST rows lagate waqt `F4` dabakar `$E$1` lock karna, aur `F2` dabakar turant galat spelling fix karna bina mouse chhue!",
+      "syntax": "F1 = Help          | F2 = Rename / Edit Cell | F3 = Search\nF4 = Lock $ (Excel)| F5 = Refresh            | F6 = Address Bar\nF7 = Spell Check   | F8 = Select / Safe Mode | F9 = Recalc Excel\nF10 = Menu KeyTips | F11 = Full Screen       | F12 = Save As / DevTools\nTip: Agar Fn Lock ON ho to Fn + F2 / Fn + F4 dabao!",
+      "ioTable": [
+        [
+          "Key",
+          "Windows Use",
+          "Excel / Browser Pro Use"
+        ],
+        [
+          "F1 / F2",
+          "Help / Rename File",
+          "Edit Formula Cell (F2)"
+        ],
+        [
+          "F4 / F5",
+          "Alt+F4 Close / Refresh",
+          "Lock $E$1 (F4) / Reload (F5)"
+        ],
+        [
+          "F7 / F9",
+          "Spellcheck / Calc",
+          "Check report errors / Recalculate"
+        ],
+        [
+          "F11 / F12",
+          "Fullscreen / Save As",
+          "Excel Chart (F11) / DevTools (F12)"
+        ]
+      ],
+      "microWin": "Abhi Sheets mein upar **💻 Laptop & Keys** chip dabao aur har F1–F12 key ko tap karke test karein!",
+      "interviewQ": "Q: Laptop mein F4 dabane par `$` lock hone ki jagah volume/mute ho jaye to kya karein? — Ans: `Fn + F4` dabao (ya `Fn + Esc` se Fn-Lock toggle karo) taaki Function Key mode active ho jaye.",
+      "svg": "<svg viewBox=\"0 0 640 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;border-radius:12px;background:#0b122b;border:1.5px solid #833ab4;\">\n  <text x=\"20\" y=\"26\" fill=\"#f9a8d4\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"900\">FUNCTION KEYS F1 – F12 CHEAT SHEET (NOTEBOOK KEYBOARD)</text>\n  <rect x=\"20\" y=\"42\" width=\"94\" height=\"66\" rx=\"8\" fill=\"#1e1b4b\" stroke=\"#38bdf8\"/><text x=\"32\" y=\"62\" fill=\"#fde047\" font-family=\"monospace\" font-size=\"13\" font-weight=\"bold\">F1</text><text x=\"32\" y=\"80\" fill=\"#e2e8f0\" font-family=\"sans-serif\" font-size=\"10.5\">Help Window</text><text x=\"32\" y=\"96\" fill=\"#94a3b8\" font-family=\"sans-serif\" font-size=\"9.5\">Any app</text>\n  <rect x=\"122\" y=\"42\" width=\"94\" height=\"66\" rx=\"8\" fill=\"#1e1b4b\" stroke=\"#34d399\"/><text x=\"134\" y=\"62\" fill=\"#34d399\" font-family=\"monospace\" font-size=\"13\" font-weight=\"bold\">F2 ⭐</text><text x=\"134\" y=\"80\" fill=\"#e2e8f0\" font-family=\"sans-serif\" font-size=\"10.5\">Rename File</text><text x=\"134\" y=\"96\" fill=\"#94a3b8\" font-family=\"sans-serif\" font-size=\"9.5\">Edit Excel Cell</text>\n  <rect x=\"224\" y=\"42\" width=\"94\" height=\"66\" rx=\"8\" fill=\"#1e1b4b\" stroke=\"#c084fc\"/><text x=\"236\" y=\"62\" fill=\"#c084fc\" font-family=\"monospace\" font-size=\"13\" font-weight=\"bold\">F3</text><text x=\"236\" y=\"80\" fill=\"#e2e8f0\" font-family=\"sans-serif\" font-size=\"10.5\">Find / Search</text><text x=\"236\" y=\"96\" fill=\"#94a3b8\" font-family=\"sans-serif\" font-size=\"9.5\">Folders/Chrome</text>\n  <rect x=\"326\" y=\"42\" width=\"94\" height=\"66\" rx=\"8\" fill=\"#4c0519\" stroke=\"#fb7185\"/><text x=\"338\" y=\"62\" fill=\"#fde047\" font-family=\"monospace\" font-size=\"13\" font-weight=\"bold\">F4 ⭐</text><text x=\"338\" y=\"80\" fill=\"#fff\" font-family=\"sans-serif\" font-size=\"10.5\">Lock $E$1</text><text x=\"338\" y=\"96\" fill=\"#fda4af\" font-family=\"sans-serif\" font-size=\"9.5\">Alt+F4 Close</text>\n  <rect x=\"428\" y=\"42\" width=\"94\" height=\"66\" rx=\"8\" fill=\"#1e1b4b\" stroke=\"#38bdf8\"/><text x=\"440\" y=\"62\" fill=\"#38bdf8\" font-family=\"monospace\" font-size=\"13\" font-weight=\"bold\">F5 ⭐</text><text x=\"440\" y=\"80\" fill=\"#e2e8f0\" font-family=\"sans-serif\" font-size=\"10.5\">Refresh Page</text><text x=\"440\" y=\"96\" fill=\"#94a3b8\" font-family=\"sans-serif\" font-size=\"9.5\">Run Code / GoTo</text>\n  <rect x=\"530\" y=\"42\" width=\"90\" height=\"66\" rx=\"8\" fill=\"#1e1b4b\" stroke=\"#fb923c\"/><text x=\"542\" y=\"62\" fill=\"#fb923c\" font-family=\"monospace\" font-size=\"13\" font-weight=\"bold\">F6</text><text x=\"542\" y=\"80\" fill=\"#e2e8f0\" font-family=\"sans-serif\" font-size=\"10.5\">Address Bar</text><text x=\"542\" y=\"96\" fill=\"#94a3b8\" font-family=\"sans-serif\" font-size=\"9.5\">Switch Panes</text>\n  <rect x=\"20\" y=\"120\" width=\"94\" height=\"66\" rx=\"8\" fill=\"#1e1b4b\" stroke=\"#2dd4bf\"/><text x=\"32\" y=\"140\" fill=\"#2dd4bf\" font-family=\"monospace\" font-size=\"13\" font-weight=\"bold\">F7</text><text x=\"32\" y=\"158\" fill=\"#e2e8f0\" font-family=\"sans-serif\" font-size=\"10.5\">Spell Check</text><text x=\"32\" y=\"174\" fill=\"#94a3b8\" font-family=\"sans-serif\" font-size=\"9.5\">Excel / Word</text>\n  <rect x=\"122\" y=\"120\" width=\"94\" height=\"66\" rx=\"8\" fill=\"#1e1b4b\" stroke=\"#facc15\"/><text x=\"134\" y=\"140\" fill=\"#facc15\" font-family=\"monospace\" font-size=\"13\" font-weight=\"bold\">F8</text><text x=\"134\" y=\"158\" fill=\"#e2e8f0\" font-family=\"sans-serif\" font-size=\"10.5\">Extend Select</text><text x=\"134\" y=\"174\" fill=\"#94a3b8\" font-family=\"sans-serif\" font-size=\"9.5\">Excel Range</text>\n  <rect x=\"224\" y=\"120\" width=\"94\" height=\"66\" rx=\"8\" fill=\"#1e1b4b\" stroke=\"#38bdf8\"/><text x=\"236\" y=\"140\" fill=\"#38bdf8\" font-family=\"monospace\" font-size=\"13\" font-weight=\"bold\">F9</text><text x=\"236\" y=\"158\" fill=\"#e2e8f0\" font-family=\"sans-serif\" font-size=\"10.5\">Recalculate</text><text x=\"236\" y=\"174\" fill=\"#94a3b8\" font-family=\"sans-serif\" font-size=\"9.5\">Excel Formulas</text>\n  <rect x=\"326\" y=\"120\" width=\"94\" height=\"66\" rx=\"8\" fill=\"#1e1b4b\" stroke=\"#a78bfa\"/><text x=\"338\" y=\"140\" fill=\"#a78bfa\" font-family=\"monospace\" font-size=\"13\" font-weight=\"bold\">F10</text><text x=\"338\" y=\"158\" fill=\"#e2e8f0\" font-family=\"sans-serif\" font-size=\"10.5\">Menu KeyTips</text><text x=\"338\" y=\"174\" fill=\"#94a3b8\" font-family=\"sans-serif\" font-size=\"9.5\">Shift+F10 R-Clk</text>\n  <rect x=\"428\" y=\"120\" width=\"94\" height=\"66\" rx=\"8\" fill=\"#1e1b4b\" stroke=\"#f472b6\"/><text x=\"440\" y=\"140\" fill=\"#f472b6\" font-family=\"monospace\" font-size=\"13\" font-weight=\"bold\">F11</text><text x=\"440\" y=\"158\" fill=\"#e2e8f0\" font-family=\"sans-serif\" font-size=\"10.5\">Full Screen</text><text x=\"440\" y=\"174\" fill=\"#94a3b8\" font-family=\"sans-serif\" font-size=\"9.5\">Quick Excel Chart</text>\n  <rect x=\"530\" y=\"120\" width=\"90\" height=\"66\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\"/><text x=\"542\" y=\"140\" fill=\"#fde047\" font-family=\"monospace\" font-size=\"13\" font-weight=\"bold\">F12 ⭐</text><text x=\"542\" y=\"158\" fill=\"#fff\" font-family=\"sans-serif\" font-size=\"10.5\">Save As</text><text x=\"542\" y=\"174\" fill=\"#6ee7b7\" font-family=\"sans-serif\" font-size=\"9.5\">Browser DevTools</text>\n</svg>"
+    },
     {
       "id": "tb_shortcuts",
       "title": "Windows Function Keys (F1–F12) & Pro Alt/Ctrl Shortcuts",

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'data-analytics-universe-v8';
+const CACHE_NAME = 'data-analytics-universe-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
