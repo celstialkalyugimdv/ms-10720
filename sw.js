@@ -1,4 +1,4 @@
-const CACHE_NAME = 'celestia-studio-v1';
+const CACHE_NAME = 'celestia-studio-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
