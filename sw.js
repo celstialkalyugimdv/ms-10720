@@ -1,10 +1,17 @@
-const CACHE_NAME = 'celestia-studio-v4';
+const CACHE_NAME = 'sql-universe-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './data_excel.js',
+  './data_sql.js',
+  './data_powerbi.js',
+  './data_python.js',
+  './data_stats.js',
+  './data_ai.js',
+  './data_tech_basics.js'
 ];
 
 self.addEventListener('install', (event) => {
